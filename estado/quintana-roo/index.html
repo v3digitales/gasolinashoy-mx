@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gasolineras baratas en Cancún / Quintana Roo hoy · Precios CRE</title>
-  <meta name="description" content="Consulta las estaciones de servicio más económicas en Cancún / Quintana Roo. Regular $25.24 MXN/L.">
+  <title>Gasolineras baratas en Quintana Roo hoy · Precios CRE</title>
+  <meta name="description" content="Consulta las estaciones de servicio más económicas en Quintana Roo y filtra por municipio o alcaldía. Regular $25.10 MXN/L.">
   <link rel="canonical" href="https://mx.gasolinashoy.com/estado/quintana-roo/">
   <meta property="og:locale" content="es_MX">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Gasolineras baratas en Cancún / Quintana Roo hoy · Precios CRE">
-  <meta property="og:description" content="Consulta las estaciones de servicio más económicas en Cancún / Quintana Roo. Regular $25.24 MXN/L.">
+  <meta property="og:title" content="Gasolineras baratas en Quintana Roo hoy · Precios CRE">
+  <meta property="og:description" content="Consulta las estaciones de servicio más económicas en Quintana Roo y filtra por municipio o alcaldía. Regular $25.10 MXN/L.">
   <meta property="og:url" content="https://mx.gasolinashoy.com/estado/quintana-roo/">
   <meta property="og:site_name" content="GasolinasHoy México">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/style.css?v=20261206v1">
+  <link rel="stylesheet" href="../../assets/style.css?v=20261206v2">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5933333162299846" crossorigin="anonymous"></script>
   
 </head>
@@ -30,23 +30,39 @@
       <a class="active" href="../../index.html#buscador"><span class="gr-nav-dot"></span> Buscador</a>
       <a href="../../index.html#ranking">Ranking nacional</a>
       <a href="../../index.html#estados">Estados</a>
+      <a href="../../index.html#municipios">Municipios</a>
     </nav>
     <a class="gr-nav-btn" href="../../index.html#buscador">Comparar ahora <span class="gr-arrow">→</span></a>
   </header>
 </div>
 <main class="wrap" style="padding-top:24px;">
-  <h1>Gasolineras en Cancún / Quintana Roo</h1>
-  <p class="lead">Estaciones analizadas: <strong>233</strong> · Media Regular: <strong class="mono">$25.24 MXN/L</strong> · Premium: <strong class="mono">$29.19 MXN/L</strong> · Diésel: <strong class="mono">$28.22 MXN/L</strong></p>
-  <div id="media-ref" data-regular="25.24" data-premium="29.19" data-diesel="28.22"></div>
+  <h1>Gasolineras en Quintana Roo</h1>
+  <p class="lead">Estaciones analizadas: <strong>262</strong> · Media Regular: <strong class="mono">$25.10 MXN/L</strong> · Premium: <strong class="mono">$29.06 MXN/L</strong> · Diésel: <strong class="mono">$28.09 MXN/L</strong></p>
+  <div id="media-ref" data-regular="25.10" data-premium="29.06" data-diesel="28.09"></div>
   <div class="fuel-tabs">
     <button type="button" class="fuel-btn active" data-fuel="regular">Gasolina Regular</button>
     <button type="button" class="fuel-btn" data-fuel="premium">Gasolina Premium</button>
     <button type="button" class="fuel-btn" data-fuel="diesel">Diésel</button>
   </div>
-  <div class="stations-list"><article class="station-card" data-regular="23.60" data-premium="28.30" data-diesel="27.00">
+  <div class="controls-panel" style="grid-template-columns: 1fr 1fr; margin-bottom: 16px;">
+    <div class="ctrl">
+      <label for="filter-municipio">Filtrar por Municipio / Alcaldía</label>
+      <select id="filter-municipio">
+        <option value="">Todos (3 municipios/alcaldías)</option>
+        <option value="cancun">Cancún (Benito Juárez) (112)</option>
+<option value="chetumal">Chetumal (Othón P. Blanco) (29)</option>
+<option value="playa-del-carmen">Playa del Carmen (Solidaridad) (43)</option>
+      </select>
+    </div>
+    <div class="ctrl">
+      <label for="calc-litros">Tamaño de tanque (litros)</label>
+      <input id="calc-litros" type="number" min="10" max="150" value="45">
+    </div>
+  </div>
+  <div class="stations-list"><article class="station-card" data-municipio="" data-regular="23.60" data-premium="28.30" data-diesel="27.00">
   <div>
     <div class="station-brand">DISIASA DICTAMINACION E INGENIERIA EN SEGURIDAD INDUSTRIAL Y AMBIENTAL, S.A. DE C.V.</div>
-    <div class="station-addr">Cancún / Quintana Roo · Permiso CRE: PL/25167/EXP/ES/2023</div>
+    <div class="station-addr">Quintana Roo · Permiso CRE: PL/25167/EXP/ES/2023</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$23.60</strong></span>
       <span>Premium: <strong class="mono">$28.30</strong></span>
@@ -55,14 +71,94 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">$23.60 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.64 MXN/L · Ahorras $73.80 MXN</span></div>
+    <div><span class="badge badge-cheap diff-badge">-1.50 MXN/L · Ahorras $67.50 MXN</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=20.6894,-88.05206" data-apple-href="https://maps.apple.com/?daddr=20.6894,-88.05206&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="23.99" data-premium="0.00" data-diesel="0.00">
+<article class="station-card" data-municipio="chetumal" data-regular="23.95" data-premium="27.99" data-diesel="26.97">
+  <div>
+    <div class="station-brand">ARCO NORTE COMBUSTIBLES S.A. DE C.V.</div>
+    <div class="station-addr">Chetumal (Othón P. Blanco), Quintana Roo · Permiso CRE: PL/1896/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$23.95</strong></span>
+      <span>Premium: <strong class="mono">$27.99</strong></span>
+      <span>Diésel: <strong class="mono">$26.97</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$23.95 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-1.15 MXN/L · Ahorras $51.75 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.50683,-88.29462" data-apple-href="https://maps.apple.com/?daddr=18.50683,-88.29462&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="chetumal" data-regular="23.95" data-premium="27.89" data-diesel="26.97">
+  <div>
+    <div class="station-brand">INMOBILIARIA AMAITE, S.A. DE C.V.</div>
+    <div class="station-addr">Chetumal (Othón P. Blanco), Quintana Roo · Permiso CRE: PL/22603/EXP/ES/2019</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$23.95</strong></span>
+      <span>Premium: <strong class="mono">$27.89</strong></span>
+      <span>Diésel: <strong class="mono">$26.97</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$23.95 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-1.15 MXN/L · Ahorras $51.75 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.49538,-88.29854" data-apple-href="https://maps.apple.com/?daddr=18.49538,-88.29854&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="chetumal" data-regular="23.99" data-premium="28.28" data-diesel="26.98">
+  <div>
+    <div class="station-brand">GRUPO CASTAÑO DEL SURESTE S.A. DE C.V.</div>
+    <div class="station-addr">Chetumal (Othón P. Blanco), Quintana Roo · Permiso CRE: PL/1480/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$23.99</strong></span>
+      <span>Premium: <strong class="mono">$28.28</strong></span>
+      <span>Diésel: <strong class="mono">$26.98</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$23.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.53215,-88.29613" data-apple-href="https://maps.apple.com/?daddr=18.53215,-88.29613&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="chetumal" data-regular="23.99" data-premium="27.98" data-diesel="0.00">
+  <div>
+    <div class="station-brand">ESTACIÓN SERVICIO OTOCH S.A. DE C.V.</div>
+    <div class="station-addr">Chetumal (Othón P. Blanco), Quintana Roo · Permiso CRE: PL/1859/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$23.99</strong></span>
+      <span>Premium: <strong class="mono">$27.98</strong></span>
+      <span>Diésel: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$23.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.51364,-88.28" data-apple-href="https://maps.apple.com/?daddr=18.51364,-88.28&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="chetumal" data-regular="23.99" data-premium="27.98" data-diesel="26.98">
+  <div>
+    <div class="station-brand">INMOBILIARIA KUKULKAN S.A. DE C.V.</div>
+    <div class="station-addr">Chetumal (Othón P. Blanco), Quintana Roo · Permiso CRE: PL/1684/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$23.99</strong></span>
+      <span>Premium: <strong class="mono">$27.98</strong></span>
+      <span>Diésel: <strong class="mono">$26.98</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$23.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.49731,-88.30573" data-apple-href="https://maps.apple.com/?daddr=18.49731,-88.30573&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="cancun" data-regular="23.99" data-premium="0.00" data-diesel="0.00">
   <div>
     <div class="station-brand">SERVICIOS MANGLARES S.A. DE C.V.</div>
-    <div class="station-addr">Cancún / Quintana Roo · Permiso CRE: PL/1616/EXP/ES/2015</div>
+    <div class="station-addr">Cancún (Benito Juárez), Quintana Roo · Permiso CRE: PL/1616/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$23.99</strong></span>
       <span>Premium: <strong class="mono">—</strong></span>
@@ -71,14 +167,30 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">$23.99 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.25 MXN/L · Ahorras $56.25 MXN</span></div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=21.18377,-86.80797" data-apple-href="https://maps.apple.com/?daddr=21.18377,-86.80797&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="23.99" data-premium="27.99" data-diesel="27.00">
+<article class="station-card" data-municipio="chetumal" data-regular="23.99" data-premium="28.28" data-diesel="26.98">
+  <div>
+    <div class="station-brand">SERVICIO OVELISCO S.A. DE C.V.</div>
+    <div class="station-addr">Chetumal (Othón P. Blanco), Quintana Roo · Permiso CRE: PL/2873/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$23.99</strong></span>
+      <span>Premium: <strong class="mono">$28.28</strong></span>
+      <span>Diésel: <strong class="mono">$26.98</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$23.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.52219,-88.29523" data-apple-href="https://maps.apple.com/?daddr=18.52219,-88.29523&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="" data-regular="23.99" data-premium="27.99" data-diesel="27.00">
   <div>
     <div class="station-brand">COMBUSTIBLES Y LUBRICANTES DE ORIENTE S.A. DE C.V.</div>
-    <div class="station-addr">Cancún / Quintana Roo · Permiso CRE: PL/5366/EXP/ES/2015</div>
+    <div class="station-addr">Quintana Roo · Permiso CRE: PL/5366/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$23.99</strong></span>
       <span>Premium: <strong class="mono">$27.99</strong></span>
@@ -87,14 +199,14 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">$23.99 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.25 MXN/L · Ahorras $56.25 MXN</span></div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=21.14617,-88.16017" data-apple-href="https://maps.apple.com/?daddr=21.14617,-88.16017&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="23.99" data-premium="27.99" data-diesel="0.00">
+<article class="station-card" data-municipio="" data-regular="23.99" data-premium="27.99" data-diesel="0.00">
   <div>
     <div class="station-brand">ESTACIÓN DE SERVICIO TIZIMIN S.A. DE C.V.</div>
-    <div class="station-addr">Cancún / Quintana Roo · Permiso CRE: PL/5335/EXP/ES/2015</div>
+    <div class="station-addr">Quintana Roo · Permiso CRE: PL/5335/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$23.99</strong></span>
       <span>Premium: <strong class="mono">$27.99</strong></span>
@@ -103,14 +215,46 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">$23.99 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.25 MXN/L · Ahorras $56.25 MXN</span></div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=21.14281,-88.1479" data-apple-href="https://maps.apple.com/?daddr=21.14281,-88.1479&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="23.99" data-premium="27.99" data-diesel="27.40">
+<article class="station-card" data-municipio="chetumal" data-regular="23.99" data-premium="27.99" data-diesel="27.00">
+  <div>
+    <div class="station-brand">SERVICIO BACALAR S.A. DE C.V.</div>
+    <div class="station-addr">Chetumal (Othón P. Blanco), Quintana Roo · Permiso CRE: PL/3718/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$23.99</strong></span>
+      <span>Premium: <strong class="mono">$27.99</strong></span>
+      <span>Diésel: <strong class="mono">$27.00</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$23.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.49882,-88.29065" data-apple-href="https://maps.apple.com/?daddr=18.49882,-88.29065&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="chetumal" data-regular="23.99" data-premium="28.56" data-diesel="27.00">
+  <div>
+    <div class="station-brand">SERVICIO BACALAR S.A. DE C.V.</div>
+    <div class="station-addr">Chetumal (Othón P. Blanco), Quintana Roo · Permiso CRE: PL/3724/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$23.99</strong></span>
+      <span>Premium: <strong class="mono">$28.56</strong></span>
+      <span>Diésel: <strong class="mono">$27.00</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$23.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.51929,-88.42543" data-apple-href="https://maps.apple.com/?daddr=18.51929,-88.42543&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="" data-regular="23.99" data-premium="27.99" data-diesel="27.40">
   <div>
     <div class="station-brand">ESTACIÓN DE SERVICIOS LAS PALMAS S.A. DE C.V.</div>
-    <div class="station-addr">Cancún / Quintana Roo · Permiso CRE: PL/4462/EXP/ES/2015</div>
+    <div class="station-addr">Quintana Roo · Permiso CRE: PL/4462/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$23.99</strong></span>
       <span>Premium: <strong class="mono">$27.99</strong></span>
@@ -119,14 +263,46 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">$23.99 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.25 MXN/L · Ahorras $56.25 MXN</span></div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=21.1664,-88.15458" data-apple-href="https://maps.apple.com/?daddr=21.1664,-88.15458&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="23.99" data-premium="27.99" data-diesel="27.00">
+<article class="station-card" data-municipio="chetumal" data-regular="23.99" data-premium="28.28" data-diesel="26.98">
   <div>
-    <div class="station-brand">SERVICIO YUCATANENSE S. DE R. L. DE C. V.</div>
-    <div class="station-addr">Cancún / Quintana Roo · Permiso CRE: PL/8559/EXP/ES/2015</div>
+    <div class="station-brand">MULTISERVICIOS PETROLÍFEROS DE QUINTANA ROO S.A. DE C.V.</div>
+    <div class="station-addr">Chetumal (Othón P. Blanco), Quintana Roo · Permiso CRE: PL/4553/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$23.99</strong></span>
+      <span>Premium: <strong class="mono">$28.28</strong></span>
+      <span>Diésel: <strong class="mono">$26.98</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$23.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.52336,-88.28505" data-apple-href="https://maps.apple.com/?daddr=18.52336,-88.28505&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="chetumal" data-regular="23.99" data-premium="28.28" data-diesel="26.98">
+  <div>
+    <div class="station-brand">MULTISERVICIOS PETROLÍFEROS DE QUINTANA ROO S.A. DE C.V.</div>
+    <div class="station-addr">Chetumal (Othón P. Blanco), Quintana Roo · Permiso CRE: PL/4551/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$23.99</strong></span>
+      <span>Premium: <strong class="mono">$28.28</strong></span>
+      <span>Diésel: <strong class="mono">$26.98</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$23.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.53188,-88.28607" data-apple-href="https://maps.apple.com/?daddr=18.53188,-88.28607&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="chetumal" data-regular="23.99" data-premium="27.99" data-diesel="27.00">
+  <div>
+    <div class="station-brand">SERVICOMBUSTIBLES DEL CARIBE S.A. DE C.V.</div>
+    <div class="station-addr">Chetumal (Othón P. Blanco), Quintana Roo · Permiso CRE: PL/7534/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$23.99</strong></span>
       <span>Premium: <strong class="mono">$27.99</strong></span>
@@ -135,46 +311,46 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">$23.99 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.25 MXN/L · Ahorras $56.25 MXN</span></div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.51956,-88.29094" data-apple-href="https://maps.apple.com/?daddr=18.51956,-88.29094&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="" data-regular="23.99" data-premium="27.99" data-diesel="27.00">
+  <div>
+    <div class="station-brand">SERVICIO YUCATANENSE S. DE R. L. DE C. V.</div>
+    <div class="station-addr">Quintana Roo · Permiso CRE: PL/8559/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$23.99</strong></span>
+      <span>Premium: <strong class="mono">$27.99</strong></span>
+      <span>Diésel: <strong class="mono">$27.00</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$23.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=21.14653,-88.13742" data-apple-href="https://maps.apple.com/?daddr=21.14653,-88.13742&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="23.99" data-premium="28.89" data-diesel="27.00">
+<article class="station-card" data-municipio="chetumal" data-regular="23.99" data-premium="28.29" data-diesel="26.99">
   <div>
-    <div class="station-brand">GRUPO AEROPORTUARIO, FERROVIARIO, DE SERVICIOS AUXILIARES Y CONEXOS, OLMECA-MAYA-MEXICA, S.A. DE C.V.</div>
-    <div class="station-addr">Cancún / Quintana Roo · Permiso CRE: PL/25778/EXP/ES/2024</div>
+    <div class="station-brand">ESTACIÓN DE SERVICIOS HANDALL S.A. DE C.V.</div>
+    <div class="station-addr">Chetumal (Othón P. Blanco), Quintana Roo · Permiso CRE: PL/8968/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$23.99</strong></span>
-      <span>Premium: <strong class="mono">$28.89</strong></span>
-      <span>Diésel: <strong class="mono">$27.00</strong></span>
+      <span>Premium: <strong class="mono">$28.29</strong></span>
+      <span>Diésel: <strong class="mono">$26.99</strong></span>
     </div>
   </div>
   <div class="price-box">
     <div class="price-val mono">$23.99 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.25 MXN/L · Ahorras $56.25 MXN</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=20.06529,-87.63941" data-apple-href="https://maps.apple.com/?daddr=20.06529,-87.63941&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.53075,-88.31277" data-apple-href="https://maps.apple.com/?daddr=18.53075,-88.31277&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="23.99" data-premium="28.89" data-diesel="27.00">
+<article class="station-card" data-municipio="chetumal" data-regular="23.99" data-premium="28.59" data-diesel="27.00">
   <div>
-    <div class="station-brand">GRUPO AEROPORTUARIO, FERROVIARIO, DE SERVICIOS AUXILIARES Y CONEXOS, OLMECA-MAYA-MEXICA, S.A. DE C.V.</div>
-    <div class="station-addr">Cancún / Quintana Roo · Permiso CRE: PL/25768/EXP/ES/2024</div>
-    <div class="station-meta">
-      <span>Regular: <strong class="mono">$23.99</strong></span>
-      <span>Premium: <strong class="mono">$28.89</strong></span>
-      <span>Diésel: <strong class="mono">$27.00</strong></span>
-    </div>
-  </div>
-  <div class="price-box">
-    <div class="price-val mono">$23.99 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.25 MXN/L · Ahorras $56.25 MXN</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=20.17419,-87.67259" data-apple-href="https://maps.apple.com/?daddr=20.17419,-87.67259&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
-  </div>
-</article>
-<article class="station-card" data-regular="23.99" data-premium="28.59" data-diesel="27.00">
-  <div>
-    <div class="station-brand">PETROLEOS DE YUCATÁN, S.A. DE C.V.</div>
-    <div class="station-addr">Cancún / Quintana Roo · Permiso CRE: PL/26080/EXP/ES/2024</div>
+    <div class="station-brand">E. S. G. E. S. S.A. DE C.V.</div>
+    <div class="station-addr">Chetumal (Othón P. Blanco), Quintana Roo · Permiso CRE: PL/9180/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$23.99</strong></span>
       <span>Premium: <strong class="mono">$28.59</strong></span>
@@ -183,14 +359,286 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">$23.99 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.25 MXN/L · Ahorras $56.25 MXN</span></div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.51884,-88.32508" data-apple-href="https://maps.apple.com/?daddr=18.51884,-88.32508&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="chetumal" data-regular="23.99" data-premium="27.99" data-diesel="27.00">
+  <div>
+    <div class="station-brand">E. S. G. E. S. S.A. DE C.V.</div>
+    <div class="station-addr">Chetumal (Othón P. Blanco), Quintana Roo · Permiso CRE: PL/9177/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$23.99</strong></span>
+      <span>Premium: <strong class="mono">$27.99</strong></span>
+      <span>Diésel: <strong class="mono">$27.00</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$23.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.52525,-88.31935" data-apple-href="https://maps.apple.com/?daddr=18.52525,-88.31935&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="chetumal" data-regular="23.99" data-premium="28.59" data-diesel="27.99">
+  <div>
+    <div class="station-brand">E. S. G. E. S. S.A. DE C.V.</div>
+    <div class="station-addr">Chetumal (Othón P. Blanco), Quintana Roo · Permiso CRE: PL/9176/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$23.99</strong></span>
+      <span>Premium: <strong class="mono">$28.59</strong></span>
+      <span>Diésel: <strong class="mono">$27.99</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$23.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.51959,-88.29958" data-apple-href="https://maps.apple.com/?daddr=18.51959,-88.29958&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="chetumal" data-regular="23.99" data-premium="27.98" data-diesel="0.00">
+  <div>
+    <div class="station-brand">HIDROCARBUROS HANDALL S.A. DE C.V.</div>
+    <div class="station-addr">Chetumal (Othón P. Blanco), Quintana Roo · Permiso CRE: PL/9763/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$23.99</strong></span>
+      <span>Premium: <strong class="mono">$27.98</strong></span>
+      <span>Diésel: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$23.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.51289,-88.27953" data-apple-href="https://maps.apple.com/?daddr=18.51289,-88.27953&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="chetumal" data-regular="23.99" data-premium="27.99" data-diesel="27.00">
+  <div>
+    <div class="station-brand">SERVICOMBUSTIBLES INSURGENTES S.A. DE C.V.</div>
+    <div class="station-addr">Chetumal (Othón P. Blanco), Quintana Roo · Permiso CRE: PL/9675/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$23.99</strong></span>
+      <span>Premium: <strong class="mono">$27.99</strong></span>
+      <span>Diésel: <strong class="mono">$27.00</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$23.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.51872,-88.32954" data-apple-href="https://maps.apple.com/?daddr=18.51872,-88.32954&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="chetumal" data-regular="23.99" data-premium="28.28" data-diesel="26.99">
+  <div>
+    <div class="station-brand">SERVICIOS ECOLÓGICOS DEL MAYAB S. DE R. L. DE C. V.</div>
+    <div class="station-addr">Chetumal (Othón P. Blanco), Quintana Roo · Permiso CRE: PL/10620/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$23.99</strong></span>
+      <span>Premium: <strong class="mono">$28.28</strong></span>
+      <span>Diésel: <strong class="mono">$26.99</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$23.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.5316,-88.29866" data-apple-href="https://maps.apple.com/?daddr=18.5316,-88.29866&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="chetumal" data-regular="23.99" data-premium="27.85" data-diesel="26.99">
+  <div>
+    <div class="station-brand">SERVICIOS ECOLÓGICOS DEL MAYAB S. DE R. L. DE C. V.</div>
+    <div class="station-addr">Chetumal (Othón P. Blanco), Quintana Roo · Permiso CRE: PL/11297/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$23.99</strong></span>
+      <span>Premium: <strong class="mono">$27.85</strong></span>
+      <span>Diésel: <strong class="mono">$26.99</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$23.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.52003,-88.4215" data-apple-href="https://maps.apple.com/?daddr=18.52003,-88.4215&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="chetumal" data-regular="23.99" data-premium="28.59" data-diesel="27.00">
+  <div>
+    <div class="station-brand">UNIDAD DE SERVICIOS GASOLINERA EJIDAL SUBTENIENTE LÓPEZ</div>
+    <div class="station-addr">Chetumal (Othón P. Blanco), Quintana Roo · Permiso CRE: PL/11357/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$23.99</strong></span>
+      <span>Premium: <strong class="mono">$28.59</strong></span>
+      <span>Diésel: <strong class="mono">$27.00</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$23.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.51491,-88.36908" data-apple-href="https://maps.apple.com/?daddr=18.51491,-88.36908&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="chetumal" data-regular="23.99" data-premium="28.28" data-diesel="0.00">
+  <div>
+    <div class="station-brand">SERVICIOS ECOLÓGICOS DEL MAYAB S. DE R. L. DE C. V.</div>
+    <div class="station-addr">Chetumal (Othón P. Blanco), Quintana Roo · Permiso CRE: PL/12672/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$23.99</strong></span>
+      <span>Premium: <strong class="mono">$28.28</strong></span>
+      <span>Diésel: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$23.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.51001,-88.30526" data-apple-href="https://maps.apple.com/?daddr=18.51001,-88.30526&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="chetumal" data-regular="23.99" data-premium="28.28" data-diesel="0.00">
+  <div>
+    <div class="station-brand">SERVICIOS ECOLÓGICOS DEL MAYAB S. DE R. L. DE C. V.</div>
+    <div class="station-addr">Chetumal (Othón P. Blanco), Quintana Roo · Permiso CRE: PL/12749/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$23.99</strong></span>
+      <span>Premium: <strong class="mono">$28.28</strong></span>
+      <span>Diésel: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$23.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.50906,-88.29433" data-apple-href="https://maps.apple.com/?daddr=18.50906,-88.29433&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="chetumal" data-regular="23.99" data-premium="26.99" data-diesel="26.99">
+  <div>
+    <div class="station-brand">SERVICIOS ECOLÓGICOS DE YUCATÁN S. DE R. L. DE C. V.</div>
+    <div class="station-addr">Chetumal (Othón P. Blanco), Quintana Roo · Permiso CRE: PL/12735/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$23.99</strong></span>
+      <span>Premium: <strong class="mono">$26.99</strong></span>
+      <span>Diésel: <strong class="mono">$26.99</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$23.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.53047,-88.28039" data-apple-href="https://maps.apple.com/?daddr=18.53047,-88.28039&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="chetumal" data-regular="23.99" data-premium="27.99" data-diesel="27.00">
+  <div>
+    <div class="station-brand">SERVICOMBUSTIBLES UMAN S.A. DE C.V.</div>
+    <div class="station-addr">Chetumal (Othón P. Blanco), Quintana Roo · Permiso CRE: PL/18820/EXP/ES/2016</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$23.99</strong></span>
+      <span>Premium: <strong class="mono">$27.99</strong></span>
+      <span>Diésel: <strong class="mono">$27.00</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$23.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.52507,-88.30771" data-apple-href="https://maps.apple.com/?daddr=18.52507,-88.30771&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="chetumal" data-regular="23.99" data-premium="27.98" data-diesel="26.98">
+  <div>
+    <div class="station-brand">HIDROCARBUROS HANDALL S.A. DE C.V.</div>
+    <div class="station-addr">Chetumal (Othón P. Blanco), Quintana Roo · Permiso CRE: PL/20326/EXP/ES/2017</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$23.99</strong></span>
+      <span>Premium: <strong class="mono">$27.98</strong></span>
+      <span>Diésel: <strong class="mono">$26.98</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$23.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.54572,-88.29104" data-apple-href="https://maps.apple.com/?daddr=18.54572,-88.29104&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="chetumal" data-regular="23.99" data-premium="28.28" data-diesel="26.99">
+  <div>
+    <div class="station-brand">Servicios Ecológicos Mayapan S.A. de C.V.</div>
+    <div class="station-addr">Chetumal (Othón P. Blanco), Quintana Roo · Permiso CRE: PL/20928/EXP/ES/2018</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$23.99</strong></span>
+      <span>Premium: <strong class="mono">$28.28</strong></span>
+      <span>Diésel: <strong class="mono">$26.99</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$23.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.51669,-88.31837" data-apple-href="https://maps.apple.com/?daddr=18.51669,-88.31837&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="chetumal" data-regular="23.99" data-premium="28.28" data-diesel="26.99">
+  <div>
+    <div class="station-brand">Servicios Ecológicos Corredor Turístico S. A. de C. V.</div>
+    <div class="station-addr">Chetumal (Othón P. Blanco), Quintana Roo · Permiso CRE: PL/21025/EXP/ES/2018</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$23.99</strong></span>
+      <span>Premium: <strong class="mono">$28.28</strong></span>
+      <span>Diésel: <strong class="mono">$26.99</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$23.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.53014,-88.31506" data-apple-href="https://maps.apple.com/?daddr=18.53014,-88.31506&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="" data-regular="23.99" data-premium="28.89" data-diesel="27.00">
+  <div>
+    <div class="station-brand">GRUPO AEROPORTUARIO, FERROVIARIO, DE SERVICIOS AUXILIARES Y CONEXOS, OLMECA-MAYA-MEXICA, S.A. DE C.V.</div>
+    <div class="station-addr">Quintana Roo · Permiso CRE: PL/25778/EXP/ES/2024</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$23.99</strong></span>
+      <span>Premium: <strong class="mono">$28.89</strong></span>
+      <span>Diésel: <strong class="mono">$27.00</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$23.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=20.06529,-87.63941" data-apple-href="https://maps.apple.com/?daddr=20.06529,-87.63941&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="" data-regular="23.99" data-premium="28.89" data-diesel="27.00">
+  <div>
+    <div class="station-brand">GRUPO AEROPORTUARIO, FERROVIARIO, DE SERVICIOS AUXILIARES Y CONEXOS, OLMECA-MAYA-MEXICA, S.A. DE C.V.</div>
+    <div class="station-addr">Quintana Roo · Permiso CRE: PL/25768/EXP/ES/2024</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$23.99</strong></span>
+      <span>Premium: <strong class="mono">$28.89</strong></span>
+      <span>Diésel: <strong class="mono">$27.00</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$23.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=20.17419,-87.67259" data-apple-href="https://maps.apple.com/?daddr=20.17419,-87.67259&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="" data-regular="23.99" data-premium="28.59" data-diesel="27.00">
+  <div>
+    <div class="station-brand">PETROLEOS DE YUCATÁN, S.A. DE C.V.</div>
+    <div class="station-addr">Quintana Roo · Permiso CRE: PL/26080/EXP/ES/2024</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$23.99</strong></span>
+      <span>Premium: <strong class="mono">$28.59</strong></span>
+      <span>Diésel: <strong class="mono">$27.00</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$23.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=20.69695,-88.14994" data-apple-href="https://maps.apple.com/?daddr=20.69695,-88.14994&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="23.99" data-premium="27.99" data-diesel="0.00">
+<article class="station-card" data-municipio="" data-regular="23.99" data-premium="27.99" data-diesel="0.00">
   <div>
     <div class="station-brand">GASOLINEAS DEL MAYAB, S.A. DE C.V.</div>
-    <div class="station-addr">Cancún / Quintana Roo · Permiso CRE: CNE/PL/677/EXP/ES/2026</div>
+    <div class="station-addr">Quintana Roo · Permiso CRE: CNE/PL/677/EXP/ES/2026</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$23.99</strong></span>
       <span>Premium: <strong class="mono">$27.99</strong></span>
@@ -199,14 +647,30 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">$23.99 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.25 MXN/L · Ahorras $56.25 MXN</span></div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=21.14158,-88.15034" data-apple-href="https://maps.apple.com/?daddr=21.14158,-88.15034&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="24.00" data-premium="28.49" data-diesel="27.00">
+<article class="station-card" data-municipio="chetumal" data-regular="23.99" data-premium="28.49" data-diesel="27.99">
+  <div>
+    <div class="station-brand">SERVICIO CHIT SA DE CV</div>
+    <div class="station-addr">Chetumal (Othón P. Blanco), Quintana Roo · Permiso CRE: CNE/PL/764/EXP/ES/2026</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$23.99</strong></span>
+      <span>Premium: <strong class="mono">$28.49</strong></span>
+      <span>Diésel: <strong class="mono">$27.99</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$23.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-1.11 MXN/L · Ahorras $49.95 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.55512,-88.46746" data-apple-href="https://maps.apple.com/?daddr=18.55512,-88.46746&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="" data-regular="24.00" data-premium="28.49" data-diesel="27.00">
   <div>
     <div class="station-brand">MULTISERVICIO TIZIMÍN S.A. DE C.V.</div>
-    <div class="station-addr">Cancún / Quintana Roo · Permiso CRE: PL/4524/EXP/ES/2015</div>
+    <div class="station-addr">Quintana Roo · Permiso CRE: PL/4524/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$24.00</strong></span>
       <span>Premium: <strong class="mono">$28.49</strong></span>
@@ -215,14 +679,14 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">$24.00 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.24 MXN/L · Ahorras $55.80 MXN</span></div>
+    <div><span class="badge badge-cheap diff-badge">-1.10 MXN/L · Ahorras $49.50 MXN</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=21.12761,-88.15496" data-apple-href="https://maps.apple.com/?daddr=21.12761,-88.15496&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="24.00" data-premium="28.49" data-diesel="27.00">
+<article class="station-card" data-municipio="" data-regular="24.00" data-premium="28.49" data-diesel="27.00">
   <div>
     <div class="station-brand">CARBURANTES DE YÚCATAN S.A. DE C.V.</div>
-    <div class="station-addr">Cancún / Quintana Roo · Permiso CRE: PL/4564/EXP/ES/2015</div>
+    <div class="station-addr">Quintana Roo · Permiso CRE: PL/4564/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$24.00</strong></span>
       <span>Premium: <strong class="mono">$28.49</strong></span>
@@ -231,221 +695,16 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">$24.00 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.24 MXN/L · Ahorras $55.80 MXN</span></div>
+    <div><span class="badge badge-cheap diff-badge">-1.10 MXN/L · Ahorras $49.50 MXN</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=21.13077,-88.15434" data-apple-href="https://maps.apple.com/?daddr=21.13077,-88.15434&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
-</article>
-<article class="station-card" data-regular="24.00" data-premium="28.49" data-diesel="27.00">
-  <div>
-    <div class="station-brand">MULTISERVICIO TIZIMÍN S.A. DE C.V.</div>
-    <div class="station-addr">Cancún / Quintana Roo · Permiso CRE: PL/4495/EXP/ES/2015</div>
-    <div class="station-meta">
-      <span>Regular: <strong class="mono">$24.00</strong></span>
-      <span>Premium: <strong class="mono">$28.49</strong></span>
-      <span>Diésel: <strong class="mono">$27.00</strong></span>
-    </div>
-  </div>
-  <div class="price-box">
-    <div class="price-val mono">$24.00 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.24 MXN/L · Ahorras $55.80 MXN</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=21.14696,-88.13414" data-apple-href="https://maps.apple.com/?daddr=21.14696,-88.13414&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
-  </div>
-</article>
-<article class="station-card" data-regular="24.04" data-premium="0.00" data-diesel="0.00">
-  <div>
-    <div class="station-brand">ESTACIÓN DE SERVICIO SAN FELIPE S.A. DE C.V.</div>
-    <div class="station-addr">Cancún / Quintana Roo · Permiso CRE: PL/7755/EXP/ES/2015</div>
-    <div class="station-meta">
-      <span>Regular: <strong class="mono">$24.04</strong></span>
-      <span>Premium: <strong class="mono">—</strong></span>
-      <span>Diésel: <strong class="mono">—</strong></span>
-    </div>
-  </div>
-  <div class="price-box">
-    <div class="price-val mono">$24.04 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.20 MXN/L · Ahorras $54.00 MXN</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=21.55985,-88.23356" data-apple-href="https://maps.apple.com/?daddr=21.55985,-88.23356&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
-  </div>
-</article>
-<article class="station-card" data-regular="24.10" data-premium="28.49" data-diesel="27.30">
-  <div>
-    <div class="station-brand">COMBUSTIBLES E IMAGEN, S.A. DE C.V.</div>
-    <div class="station-addr">Cancún / Quintana Roo · Permiso CRE: PL/23649/EXP/ES/2020</div>
-    <div class="station-meta">
-      <span>Regular: <strong class="mono">$24.10</strong></span>
-      <span>Premium: <strong class="mono">$28.49</strong></span>
-      <span>Diésel: <strong class="mono">$27.30</strong></span>
-    </div>
-  </div>
-  <div class="price-box">
-    <div class="price-val mono">$24.10 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.14 MXN/L · Ahorras $51.30 MXN</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=21.15008,-88.18386" data-apple-href="https://maps.apple.com/?daddr=21.15008,-88.18386&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
-  </div>
-</article>
-<article class="station-card" data-regular="24.19" data-premium="28.24" data-diesel="0.00">
-  <div>
-    <div class="station-brand">Servicios Ecológicos de Calkiní S.A. de C.V.</div>
-    <div class="station-addr">Cancún / Quintana Roo · Permiso CRE: PL/8581/EXP/ES/2015</div>
-    <div class="station-meta">
-      <span>Regular: <strong class="mono">$24.19</strong></span>
-      <span>Premium: <strong class="mono">$28.24</strong></span>
-      <span>Diésel: <strong class="mono">—</strong></span>
-    </div>
-  </div>
-  <div class="price-box">
-    <div class="price-val mono">$24.19 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.05 MXN/L · Ahorras $47.25 MXN</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=20.6577,-87.94811" data-apple-href="https://maps.apple.com/?daddr=20.6577,-87.94811&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
-  </div>
-</article>
-<article class="station-card" data-regular="24.19" data-premium="28.24" data-diesel="27.00">
-  <div>
-    <div class="station-brand">GRUPO ENERGETICO PAVA, S.A. DE C.V.</div>
-    <div class="station-addr">Cancún / Quintana Roo · Permiso CRE: PL/26071/EXP/ES/2024</div>
-    <div class="station-meta">
-      <span>Regular: <strong class="mono">$24.19</strong></span>
-      <span>Premium: <strong class="mono">$28.24</strong></span>
-      <span>Diésel: <strong class="mono">$27.00</strong></span>
-    </div>
-  </div>
-  <div class="price-box">
-    <div class="price-val mono">$24.19 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.05 MXN/L · Ahorras $47.25 MXN</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=20.66152,-87.97104" data-apple-href="https://maps.apple.com/?daddr=20.66152,-87.97104&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
-  </div>
-</article>
-<article class="station-card" data-regular="24.40" data-premium="26.40" data-diesel="27.60">
-  <div>
-    <div class="station-brand">Servicios Ecológicos Caleta Tankah S.A. de C.V.</div>
-    <div class="station-addr">Cancún / Quintana Roo · Permiso CRE: CNE/PL/313/EXP/ES/2025</div>
-    <div class="station-meta">
-      <span>Regular: <strong class="mono">$24.40</strong></span>
-      <span>Premium: <strong class="mono">$26.40</strong></span>
-      <span>Diésel: <strong class="mono">$27.60</strong></span>
-    </div>
-  </div>
-  <div class="price-box">
-    <div class="price-val mono">$24.40 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-0.84 MXN/L · Ahorras $37.80 MXN</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=20.26002,-87.47094" data-apple-href="https://maps.apple.com/?daddr=20.26002,-87.47094&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
-  </div>
-</article>
-<article class="station-card" data-regular="24.49" data-premium="28.58" data-diesel="0.00">
-  <div>
-    <div class="station-brand">SERVICIO 3 SA DE CV</div>
-    <div class="station-addr">Cancún / Quintana Roo · Permiso CRE: PL/8320/EXP/ES/2015</div>
-    <div class="station-meta">
-      <span>Regular: <strong class="mono">$24.49</strong></span>
-      <span>Premium: <strong class="mono">$28.58</strong></span>
-      <span>Diésel: <strong class="mono">—</strong></span>
-    </div>
-  </div>
-  <div class="price-box">
-    <div class="price-val mono">$24.49 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-0.75 MXN/L · Ahorras $33.75 MXN</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=20.68964,-88.18887" data-apple-href="https://maps.apple.com/?daddr=20.68964,-88.18887&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
-  </div>
-</article>
-<article class="station-card" data-regular="24.49" data-premium="28.58" data-diesel="27.70">
-  <div>
-    <div class="station-brand">Servicios Ecológicos de Calkiní S.A. de C.V.</div>
-    <div class="station-addr">Cancún / Quintana Roo · Permiso CRE: PL/8638/EXP/ES/2015</div>
-    <div class="station-meta">
-      <span>Regular: <strong class="mono">$24.49</strong></span>
-      <span>Premium: <strong class="mono">$28.58</strong></span>
-      <span>Diésel: <strong class="mono">$27.70</strong></span>
-    </div>
-  </div>
-  <div class="price-box">
-    <div class="price-val mono">$24.49 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-0.75 MXN/L · Ahorras $33.75 MXN</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=20.69297,-88.17337" data-apple-href="https://maps.apple.com/?daddr=20.69297,-88.17337&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
-  </div>
-</article>
-<article class="station-card" data-regular="24.49" data-premium="28.59" data-diesel="27.00">
-  <div>
-    <div class="station-brand">LUBRICANTTES COSTA MAYA S.A. DE C.V.</div>
-    <div class="station-addr">Cancún / Quintana Roo · Permiso CRE: PL/10626/EXP/ES/2015</div>
-    <div class="station-meta">
-      <span>Regular: <strong class="mono">$24.49</strong></span>
-      <span>Premium: <strong class="mono">$28.59</strong></span>
-      <span>Diésel: <strong class="mono">$27.00</strong></span>
-    </div>
-  </div>
-  <div class="price-box">
-    <div class="price-val mono">$24.49 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-0.75 MXN/L · Ahorras $33.75 MXN</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.75413,-87.71961" data-apple-href="https://maps.apple.com/?daddr=18.75413,-87.71961&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
-  </div>
-</article>
-<article class="station-card" data-regular="24.49" data-premium="28.58" data-diesel="27.70">
-  <div>
-    <div class="station-brand">FOMENTO GASOLINERO S.A. DE C.V.</div>
-    <div class="station-addr">Cancún / Quintana Roo · Permiso CRE: PL/24400/EXP/ES/2022</div>
-    <div class="station-meta">
-      <span>Regular: <strong class="mono">$24.49</strong></span>
-      <span>Premium: <strong class="mono">$28.58</strong></span>
-      <span>Diésel: <strong class="mono">$27.70</strong></span>
-    </div>
-  </div>
-  <div class="price-box">
-    <div class="price-val mono">$24.49 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-0.75 MXN/L · Ahorras $33.75 MXN</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=20.69167,-88.17765" data-apple-href="https://maps.apple.com/?daddr=20.69167,-88.17765&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
-  </div>
-</article>
-<article class="station-card" data-regular="24.50" data-premium="24.50" data-diesel="27.50">
-  <div>
-    <div class="station-brand">ORLANDO RAFAEL DZUL CHAN</div>
-    <div class="station-addr">Cancún / Quintana Roo · Permiso CRE: PL/9764/EXP/ES/2015</div>
-    <div class="station-meta">
-      <span>Regular: <strong class="mono">$24.50</strong></span>
-      <span>Premium: <strong class="mono">$24.50</strong></span>
-      <span>Diésel: <strong class="mono">$27.50</strong></span>
-    </div>
-  </div>
-  <div class="price-box">
-    <div class="price-val mono">$24.50 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-0.74 MXN/L · Ahorras $33.30 MXN</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=20.21857,-87.45465" data-apple-href="https://maps.apple.com/?daddr=20.21857,-87.45465&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
-  </div>
-</article>
-<article class="station-card" data-regular="24.55" data-premium="28.99" data-diesel="0.00">
-  <div>
-    <div class="station-brand">SERVI TALLERES S.A. DE C.V.</div>
-    <div class="station-addr">Cancún / Quintana Roo · Permiso CRE: PL/8732/EXP/ES/2015</div>
-    <div class="station-meta">
-      <span>Regular: <strong class="mono">$24.55</strong></span>
-      <span>Premium: <strong class="mono">$28.99</strong></span>
-      <span>Diésel: <strong class="mono">—</strong></span>
-    </div>
-  </div>
-  <div class="price-box">
-    <div class="price-val mono">$24.55 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-0.69 MXN/L · Ahorras $31.05 MXN</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=21.17662,-86.83969" data-apple-href="https://maps.apple.com/?daddr=21.17662,-86.83969&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
-  </div>
-</article>
-<article class="station-card" data-regular="24.59" data-premium="26.73" data-diesel="27.96">
-  <div>
-    <div class="station-brand">SERVICIO 3 SA DE CV</div>
-    <div class="station-addr">Cancún / Quintana Roo · Permiso CRE: PL/25491/EXP/ES/2024</div>
-    <div class="station-meta">
-      <span>Regular: <strong class="mono">$24.59</strong></span>
-      <span>Premium: <strong class="mono">$26.73</strong></span>
-      <span>Diésel: <strong class="mono">$27.96</strong></span>
-    </div>
-  </div>
-  <div class="price-box">
-    <div class="price-val mono">$24.59 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-0.65 MXN/L · Ahorras $29.25 MXN</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=20.21834,-87.45789" data-apple-href="https://maps.apple.com/?daddr=20.21834,-87.45789&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
-  </div>
 </article></div>
+  <section style="margin-top:28px;"><h2>Municipios y alcaldías en Quintana Roo</h2><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;"><a class="fuel-btn" href="../../municipio/cancun.html">Cancún (Benito Juárez) (112)</a>
+<a class="fuel-btn" href="../../municipio/chetumal.html">Chetumal (Othón P. Blanco) (29)</a>
+<a class="fuel-btn" href="../../municipio/playa-del-carmen.html">Playa del Carmen (Solidaridad) (43)</a></div></section>
   <p style="margin-top:24px;"><a href="../../index.html">← Volver al buscador nacional de México</a></p>
 </main>
-<footer><div class="wrap">GasolinasHoy México · Fuente oficial: Comisión Reguladora de Energía (CRE, 06/12/2026 10:45).<div class="gh-footer-links"><a href="../../sobre-nosotros.html">Sobre nosotros</a><a href="../../contacto.html">Contacto</a><a href="../../aviso-legal.html">Aviso Legal</a><a href="../../privacidad.html">Privacidad</a><a href="../../cookies.html">Cookies</a></div></div></footer>
+<footer><div class="wrap">GasolinasHoy México · Fuente oficial: Comisión Reguladora de Energía (CRE, 06/12/2026 11:04).<div class="gh-footer-links"><a href="../../sobre-nosotros.html">Sobre nosotros</a><a href="../../contacto.html">Contacto</a><a href="../../aviso-legal.html">Aviso Legal</a><a href="../../privacidad.html">Privacidad</a><a href="../../cookies.html">Cookies</a></div></div></footer>
 <div id="ghCookieBanner" class="gh-cookie-banner" hidden><span>Usamos almacenamiento local técnico y cookies publicitarias de terceros (Google AdSense) si las aceptas. <a href="../../cookies.html">Política de Cookies</a></span><div style="display:flex;gap:8px;"><button type="button" class="fuel-btn active" onclick="setGhCookie('accepted')">Aceptar</button><button type="button" class="fuel-btn" onclick="setGhCookie('rejected')">Rechazar</button></div></div>
-<script src="../../assets/app.js?v=20261206v1"></script>
+<script src="../../assets/app.js?v=20261206v2"></script>
 </body></html>

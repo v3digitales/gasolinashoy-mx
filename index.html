@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gasolineras más baratas en México hoy · Precios CRE en tiempo real</title>
-  <meta name="description" content="Compara precios oficiales de gasolina Regular (Magna), Premium y Diésel en México con datos abiertos de la CRE.">
+  <meta name="description" content="Compara precios oficiales de gasolina Regular (Magna), Premium y Diésel en México por estado, municipio y alcaldía con datos abiertos de la CRE.">
   <link rel="canonical" href="https://mx.gasolinashoy.com/">
   <meta property="og:locale" content="es_MX">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Gasolineras más baratas en México hoy · Precios CRE en tiempo real">
-  <meta property="og:description" content="Compara precios oficiales de gasolina Regular (Magna), Premium y Diésel en México con datos abiertos de la CRE.">
+  <meta property="og:description" content="Compara precios oficiales de gasolina Regular (Magna), Premium y Diésel en México por estado, municipio y alcaldía con datos abiertos de la CRE.">
   <meta property="og:url" content="https://mx.gasolinashoy.com/">
   <meta property="og:site_name" content="GasolinasHoy México">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=20261206v1">
+  <link rel="stylesheet" href="assets/style.css?v=20261206v2">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5933333162299846" crossorigin="anonymous"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GasolinasHoy México", "url": "https://mx.gasolinashoy.com/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "es-MX"}</script>
 </head>
@@ -58,6 +58,7 @@
       <a class="active" href="index.html#buscador"><span class="gr-nav-dot"></span> Buscador</a>
       <a href="index.html#ranking">Ranking nacional</a>
       <a href="index.html#estados">Estados</a>
+      <a href="index.html#municipios">Municipios</a>
     </nav>
     <a class="gr-nav-btn" href="index.html#buscador">Comparar ahora <span class="gr-arrow">→</span></a>
   </header>
@@ -67,13 +68,13 @@
       <div class="gr-live-pill">
         <span class="gr-pulse-dot"></span>
         <span class="gr-live-tag">EN VIVO</span>
-        <span><strong>13830</strong> estaciones CRE activas</span>
+        <span><strong>13830</strong> estaciones CRE · <strong>77</strong> municipios</span>
       </div>
       <h1 class="gr-h1">Ahorra en cada carga, <span class="gr-h1-accent">en tu ruta.</span></h1>
-      <p class="gr-sub">Precios públicos oficiales de la Comisión Reguladora de Energía (CRE México) actualizados (06/12/2026 10:45). Compara Regular, Premium y Diésel en MXN/L.</p>
+      <p class="gr-sub">Precios públicos oficiales de la Comisión Reguladora de Energía (CRE México) actualizados (06/12/2026 11:04). Compara por estado, alcaldía o municipio.</p>
       <div class="gr-actions">
         <a class="gr-btn-primary" href="#buscador">Buscar gasolinera barata <span>→</span></a>
-        <a class="gr-btn-secondary" href="#estados">Ver estados principales</a>
+        <a class="gr-btn-secondary" href="#municipios">Ver municipios y alcaldías</a>
       </div>
     </div>
     <div class="gr-iphone" aria-label="Vista previa móvil del comparador">
@@ -99,8 +100,8 @@
 
 <main class="wrap">
   <section class="hero" id="buscador">
-    <h2>Buscador por estado y calculadora de tanque</h2>
-    <p class="lead">Media nacional Gasolina Regular: <strong class="mono">$23.69 MXN/L</strong> · Elige combustible y tamaño de tanque.</p>
+    <h2>Buscador por estado, municipio o alcaldía</h2>
+    <p class="lead">Media nacional Gasolina Regular: <strong class="mono">$23.69 MXN/L</strong> · Busca Iztapalapa, Zapopan, Monterrey, Ecatepec, Tijuana…</p>
     <div id="media-ref" data-regular="23.69" data-premium="28.59" data-diesel="26.98"></div>
     <div class="fuel-tabs" role="tablist" aria-label="Seleccionar combustible">
       <button type="button" class="fuel-btn active" data-fuel="regular">Gasolina Regular (Magna)</button>
@@ -109,8 +110,8 @@
     </div>
     <div class="controls-panel" style="grid-template-columns: 2fr 1fr;">
       <div class="ctrl">
-        <label for="search-muni">Buscar estado o ciudad principal</label>
-        <input id="search-muni" type="search" placeholder="Ej: CDMX, Guadalajara, Monterrey, Puebla, Tijuana...">
+        <label for="search-muni">Buscar estado, municipio o alcaldía</label>
+        <input id="search-muni" type="search" placeholder="Ej: Iztapalapa, Benito Juárez, Zapopan, Monterrey, León, Tijuana...">
       </div>
       <div class="ctrl">
         <label for="calc-litros">Tamaño de tanque (litros)</label>
@@ -121,17 +122,17 @@
     <div class="kpi-strip">
       <div class="kpi"><div class="lbl">Media nacional Regular</div><div class="val mono" id="kpi-media-val">$23.69 MXN/L</div></div>
       <div class="kpi"><div class="lbl">Media Premium</div><div class="val mono">$28.59 MXN/L</div></div>
-      <div class="kpi"><div class="lbl">Media Diésel</div><div class="val mono">$26.98 MXN/L</div></div>
+      <div class="kpi"><div class="lbl">Municipios y alcaldías</div><div class="val mono">77</div></div>
       <div class="kpi"><div class="lbl">Estaciones CRE</div><div class="val mono">13830</div></div>
     </div>
   </section>
 
   <section id="ranking" style="margin-top:24px;">
     <h2>Ranking nacional · Estaciones más baratas (Regular / Magna)</h2>
-    <div class="stations-list"><article class="station-card" data-regular="13.59" data-premium="14.53" data-diesel="18.30">
+    <div class="stations-list"><article class="station-card" data-municipio="" data-regular="13.59" data-premium="14.53" data-diesel="18.30">
   <div>
     <div class="station-brand">COMERCIALIZADORA DE INSUMOS PRODUCTOS Y SERVICIOS AGROPECUARIOS S.A. DE C.V.</div>
-    <div class="station-addr">Reynosa / Tamaulipas · Permiso CRE: PL/3810/EXP/ES/2015</div>
+    <div class="station-addr">Tamaulipas · Permiso CRE: PL/3810/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$13.59</strong></span>
       <span>Premium: <strong class="mono">$14.53</strong></span>
@@ -144,10 +145,10 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=25.97148,-98.05318" data-apple-href="https://maps.apple.com/?daddr=25.97148,-98.05318&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="15.94" data-premium="0.00" data-diesel="16.88">
+<article class="station-card" data-municipio="puebla" data-regular="15.94" data-premium="0.00" data-diesel="16.88">
   <div>
     <div class="station-brand">GASOLINERAS RAHEL S.A. DE C.V.</div>
-    <div class="station-addr">Puebla · Permiso CRE: PL/13278/EXP/ES/2016</div>
+    <div class="station-addr">Puebla, Puebla · Permiso CRE: PL/13278/EXP/ES/2016</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$15.94</strong></span>
       <span>Premium: <strong class="mono">—</strong></span>
@@ -160,10 +161,10 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.11891,-98.16934" data-apple-href="https://maps.apple.com/?daddr=19.11891,-98.16934&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="18.39" data-premium="23.29" data-diesel="25.39">
+<article class="station-card" data-municipio="ciudad-juarez" data-regular="18.39" data-premium="23.29" data-diesel="25.39">
   <div>
     <div class="station-brand">GRUPO GOCALVI S.A. DE C.V.</div>
-    <div class="station-addr">Ciudad Juárez / Chihuahua · Permiso CRE: PL/858/EXP/ES/2015</div>
+    <div class="station-addr">Ciudad Juárez, Chihuahua · Permiso CRE: PL/858/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$18.39</strong></span>
       <span>Premium: <strong class="mono">$23.29</strong></span>
@@ -176,10 +177,10 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=31.5649,-106.3973" data-apple-href="https://maps.apple.com/?daddr=31.5649,-106.3973&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="18.39" data-premium="23.29" data-diesel="25.39">
+<article class="station-card" data-municipio="ciudad-juarez" data-regular="18.39" data-premium="23.29" data-diesel="25.39">
   <div>
     <div class="station-brand">GRUPO GOCALVI S.A. DE C.V.</div>
-    <div class="station-addr">Ciudad Juárez / Chihuahua · Permiso CRE: PL/847/EXP/ES/2015</div>
+    <div class="station-addr">Ciudad Juárez, Chihuahua · Permiso CRE: PL/847/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$18.39</strong></span>
       <span>Premium: <strong class="mono">$23.29</strong></span>
@@ -192,10 +193,10 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=31.77218,-106.5244" data-apple-href="https://maps.apple.com/?daddr=31.77218,-106.5244&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="18.39" data-premium="23.29" data-diesel="0.00">
+<article class="station-card" data-municipio="ciudad-juarez" data-regular="18.39" data-premium="23.29" data-diesel="0.00">
   <div>
     <div class="station-brand">GRUPO GOCALVI S.A. DE C.V.</div>
-    <div class="station-addr">Ciudad Juárez / Chihuahua · Permiso CRE: PL/870/EXP/ES/2015</div>
+    <div class="station-addr">Ciudad Juárez, Chihuahua · Permiso CRE: PL/870/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$18.39</strong></span>
       <span>Premium: <strong class="mono">$23.29</strong></span>
@@ -208,10 +209,10 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=31.72176,-106.4938" data-apple-href="https://maps.apple.com/?daddr=31.72176,-106.4938&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="18.39" data-premium="23.29" data-diesel="0.00">
+<article class="station-card" data-municipio="ciudad-juarez" data-regular="18.39" data-premium="23.29" data-diesel="0.00">
   <div>
     <div class="station-brand">GRUPO GOCALVI S.A. DE C.V.</div>
-    <div class="station-addr">Ciudad Juárez / Chihuahua · Permiso CRE: PL/830/EXP/ES/2015</div>
+    <div class="station-addr">Ciudad Juárez, Chihuahua · Permiso CRE: PL/830/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$18.39</strong></span>
       <span>Premium: <strong class="mono">$23.29</strong></span>
@@ -224,10 +225,10 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=31.72121,-106.4936" data-apple-href="https://maps.apple.com/?daddr=31.72121,-106.4936&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="18.39" data-premium="23.29" data-diesel="0.00">
+<article class="station-card" data-municipio="ciudad-juarez" data-regular="18.39" data-premium="23.29" data-diesel="0.00">
   <div>
     <div class="station-brand">GRUPO GOCALVI S.A. DE C.V.</div>
-    <div class="station-addr">Ciudad Juárez / Chihuahua · Permiso CRE: PL/862/EXP/ES/2015</div>
+    <div class="station-addr">Ciudad Juárez, Chihuahua · Permiso CRE: PL/862/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$18.39</strong></span>
       <span>Premium: <strong class="mono">$23.29</strong></span>
@@ -240,10 +241,10 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=31.64773,-106.4634" data-apple-href="https://maps.apple.com/?daddr=31.64773,-106.4634&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="18.39" data-premium="23.29" data-diesel="0.00">
+<article class="station-card" data-municipio="ciudad-juarez" data-regular="18.39" data-premium="23.29" data-diesel="0.00">
   <div>
     <div class="station-brand">GRUPO GOCALVI S.A. DE C.V.</div>
-    <div class="station-addr">Ciudad Juárez / Chihuahua · Permiso CRE: PL/846/EXP/ES/2015</div>
+    <div class="station-addr">Ciudad Juárez, Chihuahua · Permiso CRE: PL/846/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$18.39</strong></span>
       <span>Premium: <strong class="mono">$23.29</strong></span>
@@ -256,10 +257,10 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=31.6654,-106.4088" data-apple-href="https://maps.apple.com/?daddr=31.6654,-106.4088&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="18.39" data-premium="23.29" data-diesel="25.39">
+<article class="station-card" data-municipio="ciudad-juarez" data-regular="18.39" data-premium="23.29" data-diesel="25.39">
   <div>
     <div class="station-brand">GRUPO GOCALVI S.A. DE C.V.</div>
-    <div class="station-addr">Ciudad Juárez / Chihuahua · Permiso CRE: PL/857/EXP/ES/2015</div>
+    <div class="station-addr">Ciudad Juárez, Chihuahua · Permiso CRE: PL/857/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$18.39</strong></span>
       <span>Premium: <strong class="mono">$23.29</strong></span>
@@ -272,10 +273,10 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=31.77539,-106.5588" data-apple-href="https://maps.apple.com/?daddr=31.77539,-106.5588&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="18.58" data-premium="0.00" data-diesel="0.00">
+<article class="station-card" data-municipio="ciudad-juarez" data-regular="18.58" data-premium="0.00" data-diesel="0.00">
   <div>
     <div class="station-brand">SERVICIO URSULA S.A. DE C.V.</div>
-    <div class="station-addr">Ciudad Juárez / Chihuahua · Permiso CRE: PL/9103/EXP/ES/2015</div>
+    <div class="station-addr">Ciudad Juárez, Chihuahua · Permiso CRE: PL/9103/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$18.58</strong></span>
       <span>Premium: <strong class="mono">—</strong></span>
@@ -288,10 +289,10 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=31.67854,-106.4239" data-apple-href="https://maps.apple.com/?daddr=31.67854,-106.4239&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="18.58" data-premium="0.00" data-diesel="0.00">
+<article class="station-card" data-municipio="ciudad-juarez" data-regular="18.58" data-premium="0.00" data-diesel="0.00">
   <div>
     <div class="station-brand">SERVICIO LINDA VISTA S.A. DE C.V.</div>
-    <div class="station-addr">Ciudad Juárez / Chihuahua · Permiso CRE: PL/9125/EXP/ES/2015</div>
+    <div class="station-addr">Ciudad Juárez, Chihuahua · Permiso CRE: PL/9125/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$18.58</strong></span>
       <span>Premium: <strong class="mono">—</strong></span>
@@ -304,10 +305,10 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=31.69662,-106.4816" data-apple-href="https://maps.apple.com/?daddr=31.69662,-106.4816&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="18.65" data-premium="20.55" data-diesel="19.99">
+<article class="station-card" data-municipio="tijuana" data-regular="18.65" data-premium="20.55" data-diesel="19.99">
   <div>
     <div class="station-brand">BP ESTACIONES Y SERVICIOS ENERGETICOS, S.A. DE C.V.</div>
-    <div class="station-addr">Tijuana / Baja California · Permiso CRE: PL/19027/EXP/ES/2016</div>
+    <div class="station-addr">Tijuana, Baja California · Permiso CRE: PL/19027/EXP/ES/2016</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$18.65</strong></span>
       <span>Premium: <strong class="mono">$20.55</strong></span>
@@ -320,10 +321,10 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=32.44604,-116.8741" data-apple-href="https://maps.apple.com/?daddr=32.44604,-116.8741&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="18.69" data-premium="23.99" data-diesel="0.00">
+<article class="station-card" data-municipio="matamoros" data-regular="18.69" data-premium="23.99" data-diesel="0.00">
   <div>
     <div class="station-brand">CONSORCIO GASOLINERO PLUS, S.A. DE C.V.</div>
-    <div class="station-addr">Reynosa / Tamaulipas · Permiso CRE: PL/8466/EXP/ES/2015</div>
+    <div class="station-addr">Matamoros, Tamaulipas · Permiso CRE: PL/8466/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$18.69</strong></span>
       <span>Premium: <strong class="mono">$23.99</strong></span>
@@ -336,10 +337,10 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=25.87729,-97.52164" data-apple-href="https://maps.apple.com/?daddr=25.87729,-97.52164&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="18.75" data-premium="22.85" data-diesel="25.39">
+<article class="station-card" data-municipio="reynosa" data-regular="18.75" data-premium="22.85" data-diesel="25.39">
   <div>
     <div class="station-brand">FLUIDOS Y REFINADOS GASTELUM S.A. DE C.V.</div>
-    <div class="station-addr">Reynosa / Tamaulipas · Permiso CRE: PL/5726/EXP/ES/2015</div>
+    <div class="station-addr">Reynosa, Tamaulipas · Permiso CRE: PL/5726/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$18.75</strong></span>
       <span>Premium: <strong class="mono">$22.85</strong></span>
@@ -352,10 +353,10 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=26.03444,-98.20924" data-apple-href="https://maps.apple.com/?daddr=26.03444,-98.20924&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="18.75" data-premium="24.95" data-diesel="25.45">
+<article class="station-card" data-municipio="" data-regular="18.75" data-premium="24.95" data-diesel="25.45">
   <div>
     <div class="station-brand">GASOLINERAS NORBAR S.A. DE C.V.</div>
-    <div class="station-addr">Hermosillo / Sonora · Permiso CRE: PL/7545/EXP/ES/2015</div>
+    <div class="station-addr">Sonora · Permiso CRE: PL/7545/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$18.75</strong></span>
       <span>Premium: <strong class="mono">$24.95</strong></span>
@@ -371,31 +372,80 @@
   </section>
 
   <section id="estados" style="margin-top:34px;">
-    <h2>Estados y zonas metropolitanas principales</h2>
-    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;"><a class="fuel-btn" href="estado/cdmx/index.html">Ciudad de México (CDMX) (1648)</a>
-<a class="fuel-btn" href="estado/estado-de-mexico/index.html">Estado de México (Toluca / Valle de México) (663)</a>
-<a class="fuel-btn" href="estado/jalisco/index.html">Guadalajara / Jalisco (1212)</a>
-<a class="fuel-btn" href="estado/nuevo-leon/index.html">Monterrey / Nuevo León (880)</a>
+    <h2>Estados principales</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;"><a class="fuel-btn" href="estado/cdmx/index.html">Ciudad de México (CDMX) (1014)</a>
+<a class="fuel-btn" href="estado/estado-de-mexico/index.html">Estado de México (1297)</a>
+<a class="fuel-btn" href="estado/jalisco/index.html">Jalisco (1212)</a>
+<a class="fuel-btn" href="estado/nuevo-leon/index.html">Nuevo León (880)</a>
 <a class="fuel-btn" href="estado/puebla/index.html">Puebla (928)</a>
-<a class="fuel-btn" href="estado/baja-california/index.html">Tijuana / Baja California (646)</a>
-<a class="fuel-btn" href="estado/guanajuato/index.html">León / Guanajuato (537)</a>
-<a class="fuel-btn" href="estado/chihuahua/index.html">Ciudad Juárez / Chihuahua (491)</a>
-<a class="fuel-btn" href="estado/queretaro/index.html">Querétaro (747)</a>
-<a class="fuel-btn" href="estado/yucatan/index.html">Mérida / Yucatán (535)</a>
-<a class="fuel-btn" href="estado/quintana-roo/index.html">Cancún / Quintana Roo (233)</a>
-<a class="fuel-btn" href="estado/san-luis-potosi/index.html">San Luis Potosí (391)</a>
+<a class="fuel-btn" href="estado/baja-california/index.html">Baja California (646)</a>
+<a class="fuel-btn" href="estado/guanajuato/index.html">Guanajuato (638)</a>
+<a class="fuel-btn" href="estado/chihuahua/index.html">Chihuahua (491)</a>
+<a class="fuel-btn" href="estado/queretaro/index.html">Querétaro (597)</a>
+<a class="fuel-btn" href="estado/yucatan/index.html">Yucatán (506)</a>
+<a class="fuel-btn" href="estado/quintana-roo/index.html">Quintana Roo (262)</a>
+<a class="fuel-btn" href="estado/san-luis-potosi/index.html">San Luis Potosí (355)</a>
 <a class="fuel-btn" href="estado/aguascalientes/index.html">Aguascalientes (460)</a>
-<a class="fuel-btn" href="estado/coahuila/index.html">Saltillo / Coahuila (518)</a>
-<a class="fuel-btn" href="estado/sonora/index.html">Hermosillo / Sonora (553)</a>
-<a class="fuel-btn" href="estado/sinaloa/index.html">Culiacán / Sinaloa (930)</a>
+<a class="fuel-btn" href="estado/coahuila/index.html">Coahuila (518)</a>
+<a class="fuel-btn" href="estado/sonora/index.html">Sonora (553)</a>
+<a class="fuel-btn" href="estado/sinaloa/index.html">Sinaloa (930)</a>
 <a class="fuel-btn" href="estado/veracruz/index.html">Veracruz (896)</a>
-<a class="fuel-btn" href="estado/michoacan/index.html">Morelia / Michoacán (520)</a>
-<a class="fuel-btn" href="estado/tamaulipas/index.html">Reynosa / Tamaulipas (414)</a>
-<a class="fuel-btn" href="estado/oaxaca/index.html">Oaxaca de Juárez / Oaxaca (628)</a></div>
+<a class="fuel-btn" href="estado/michoacan/index.html">Michoacán (520)</a>
+<a class="fuel-btn" href="estado/tamaulipas/index.html">Tamaulipas (499)</a>
+<a class="fuel-btn" href="estado/oaxaca/index.html">Oaxaca (628)</a></div>
+  </section>
+
+  <section id="municipios" style="margin-top:34px;">
+    <h2>Municipios y alcaldías principales</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;"><a class="fuel-btn" href="municipio/tijuana.html">Tijuana · Baja California (241)</a>
+<a class="fuel-btn" href="municipio/puebla.html">Puebla · Puebla (221)</a>
+<a class="fuel-btn" href="municipio/merida.html">Mérida · Yucatán (211)</a>
+<a class="fuel-btn" href="municipio/queretaro.html">Querétaro · Querétaro (197)</a>
+<a class="fuel-btn" href="municipio/mexicali.html">Mexicali · Baja California (187)</a>
+<a class="fuel-btn" href="municipio/culiacan.html">Culiacán · Sinaloa (186)</a>
+<a class="fuel-btn" href="municipio/torreon.html">Torreón · Coahuila (184)</a>
+<a class="fuel-btn" href="municipio/ciudad-juarez.html">Ciudad Juárez · Chihuahua (181)</a>
+<a class="fuel-btn" href="municipio/leon.html">León · Guanajuato (181)</a>
+<a class="fuel-btn" href="municipio/aguascalientes.html">Aguascalientes · Aguascalientes (170)</a>
+<a class="fuel-btn" href="municipio/hermosillo.html">Hermosillo · Sonora (153)</a>
+<a class="fuel-btn" href="municipio/reynosa.html">Reynosa · Tamaulipas (150)</a>
+<a class="fuel-btn" href="municipio/saltillo.html">Saltillo · Coahuila (140)</a>
+<a class="fuel-btn" href="municipio/veracruz.html">Veracruz · Veracruz (138)</a>
+<a class="fuel-btn" href="municipio/toluca.html">Toluca · Estado de México (135)</a>
+<a class="fuel-btn" href="municipio/chihuahua.html">Chihuahua · Chihuahua (133)</a>
+<a class="fuel-btn" href="municipio/ecatepec-de-morelos.html">Ecatepec de Morelos · Estado de México (128)</a>
+<a class="fuel-btn" href="municipio/san-luis-potosi.html">San Luis Potosí · San Luis Potosí (125)</a>
+<a class="fuel-btn" href="municipio/guadalajara.html">Guadalajara · Jalisco (120)</a>
+<a class="fuel-btn" href="municipio/cancun.html">Cancún (Benito Juárez) · Quintana Roo (112)</a>
+<a class="fuel-btn" href="municipio/guadalupe-nl.html">Guadalupe · Nuevo León (108)</a>
+<a class="fuel-btn" href="municipio/zapopan.html">Zapopan · Jalisco (108)</a>
+<a class="fuel-btn" href="municipio/morelia.html">Morelia · Michoacán (104)</a>
+<a class="fuel-btn" href="municipio/cuautitlan-izcalli.html">Cuautitlán Izcalli · Estado de México (104)</a>
+<a class="fuel-btn" href="municipio/monterrey.html">Monterrey · Nuevo León (99)</a>
+<a class="fuel-btn" href="municipio/celaya.html">Celaya · Guanajuato (97)</a>
+<a class="fuel-btn" href="municipio/chalco.html">Chalco · Estado de México (87)</a>
+<a class="fuel-btn" href="municipio/tlajomulco-de-zuniga.html">Tlajomulco de Zúñiga · Jalisco (86)</a>
+<a class="fuel-btn" href="municipio/matamoros.html">Matamoros · Tamaulipas (85)</a>
+<a class="fuel-btn" href="municipio/apodaca.html">Apodaca · Nuevo León (85)</a>
+<a class="fuel-btn" href="municipio/tampico.html">Tampico · Tamaulipas (85)</a>
+<a class="fuel-btn" href="municipio/los-mochis.html">Los Mochis (Ahome) · Sinaloa (84)</a>
+<a class="fuel-btn" href="municipio/tlaquepaque.html">San Pedro Tlaquepaque · Jalisco (84)</a>
+<a class="fuel-btn" href="municipio/irapuato.html">Irapuato · Guanajuato (82)</a>
+<a class="fuel-btn" href="municipio/ciudad-obregon.html">Ciudad Obregón (Cajeme) · Sonora (79)</a>
+<a class="fuel-btn" href="municipio/san-nicolas-de-los-garza.html">San Nicolás de los Garza · Nuevo León (78)</a>
+<a class="fuel-btn" href="municipio/metepec.html">Metepec · Estado de México (72)</a>
+<a class="fuel-btn" href="municipio/mazatlan.html">Mazatlán · Sinaloa (66)</a>
+<a class="fuel-btn" href="municipio/ensenada.html">Ensenada · Baja California (64)</a>
+<a class="fuel-btn" href="municipio/escobedo.html">General Escobedo · Nuevo León (64)</a>
+<a class="fuel-btn" href="municipio/gustavo-a-madero.html">Gustavo A. Madero · Ciudad de México (CDMX) (64)</a>
+<a class="fuel-btn" href="municipio/oaxaca-de-juarez.html">Oaxaca de Juárez · Oaxaca (64)</a>
+<a class="fuel-btn" href="municipio/puerto-vallarta.html">Puerto Vallarta · Jalisco (62)</a>
+<a class="fuel-btn" href="municipio/xalapa.html">Xalapa · Veracruz (62)</a>
+<a class="fuel-btn" href="municipio/coatzacoalcos.html">Coatzacoalcos · Veracruz (61)</a></div>
   </section>
 </main>
-<script>window.GH_INDEX = [{"n": "Ciudad de México (CDMX)", "u": "estado/cdmx/index.html", "c": 1648}, {"n": "Estado de México (Toluca / Valle de México)", "u": "estado/estado-de-mexico/index.html", "c": 663}, {"n": "Guadalajara / Jalisco", "u": "estado/jalisco/index.html", "c": 1212}, {"n": "Monterrey / Nuevo León", "u": "estado/nuevo-leon/index.html", "c": 880}, {"n": "Puebla", "u": "estado/puebla/index.html", "c": 928}, {"n": "Tijuana / Baja California", "u": "estado/baja-california/index.html", "c": 646}, {"n": "León / Guanajuato", "u": "estado/guanajuato/index.html", "c": 537}, {"n": "Ciudad Juárez / Chihuahua", "u": "estado/chihuahua/index.html", "c": 491}, {"n": "Querétaro", "u": "estado/queretaro/index.html", "c": 747}, {"n": "Mérida / Yucatán", "u": "estado/yucatan/index.html", "c": 535}, {"n": "Cancún / Quintana Roo", "u": "estado/quintana-roo/index.html", "c": 233}, {"n": "San Luis Potosí", "u": "estado/san-luis-potosi/index.html", "c": 391}, {"n": "Aguascalientes", "u": "estado/aguascalientes/index.html", "c": 460}, {"n": "Saltillo / Coahuila", "u": "estado/coahuila/index.html", "c": 518}, {"n": "Hermosillo / Sonora", "u": "estado/sonora/index.html", "c": 553}, {"n": "Culiacán / Sinaloa", "u": "estado/sinaloa/index.html", "c": 930}, {"n": "Veracruz", "u": "estado/veracruz/index.html", "c": 896}, {"n": "Morelia / Michoacán", "u": "estado/michoacan/index.html", "c": 520}, {"n": "Reynosa / Tamaulipas", "u": "estado/tamaulipas/index.html", "c": 414}, {"n": "Oaxaca de Juárez / Oaxaca", "u": "estado/oaxaca/index.html", "c": 628}];</script>
-<footer><div class="wrap">GasolinasHoy México · Fuente oficial: Comisión Reguladora de Energía (CRE, 06/12/2026 10:45).<div class="gh-footer-links"><a href="sobre-nosotros.html">Sobre nosotros</a><a href="contacto.html">Contacto</a><a href="aviso-legal.html">Aviso Legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a></div></div></footer>
+<script>window.GH_INDEX = [{"n": "Ciudad de México (CDMX) (Estado)", "u": "estado/cdmx/index.html", "c": 1014}, {"n": "Estado de México (Estado)", "u": "estado/estado-de-mexico/index.html", "c": 1297}, {"n": "Jalisco (Estado)", "u": "estado/jalisco/index.html", "c": 1212}, {"n": "Nuevo León (Estado)", "u": "estado/nuevo-leon/index.html", "c": 880}, {"n": "Puebla (Estado)", "u": "estado/puebla/index.html", "c": 928}, {"n": "Baja California (Estado)", "u": "estado/baja-california/index.html", "c": 646}, {"n": "Guanajuato (Estado)", "u": "estado/guanajuato/index.html", "c": 638}, {"n": "Chihuahua (Estado)", "u": "estado/chihuahua/index.html", "c": 491}, {"n": "Querétaro (Estado)", "u": "estado/queretaro/index.html", "c": 597}, {"n": "Yucatán (Estado)", "u": "estado/yucatan/index.html", "c": 506}, {"n": "Quintana Roo (Estado)", "u": "estado/quintana-roo/index.html", "c": 262}, {"n": "San Luis Potosí (Estado)", "u": "estado/san-luis-potosi/index.html", "c": 355}, {"n": "Aguascalientes (Estado)", "u": "estado/aguascalientes/index.html", "c": 460}, {"n": "Coahuila (Estado)", "u": "estado/coahuila/index.html", "c": 518}, {"n": "Sonora (Estado)", "u": "estado/sonora/index.html", "c": 553}, {"n": "Sinaloa (Estado)", "u": "estado/sinaloa/index.html", "c": 930}, {"n": "Veracruz (Estado)", "u": "estado/veracruz/index.html", "c": 896}, {"n": "Michoacán (Estado)", "u": "estado/michoacan/index.html", "c": 520}, {"n": "Tamaulipas (Estado)", "u": "estado/tamaulipas/index.html", "c": 499}, {"n": "Oaxaca (Estado)", "u": "estado/oaxaca/index.html", "c": 628}, {"n": "Tijuana, Baja California", "u": "municipio/tijuana.html", "c": 241}, {"n": "Puebla, Puebla", "u": "municipio/puebla.html", "c": 221}, {"n": "Mérida, Yucatán", "u": "municipio/merida.html", "c": 211}, {"n": "Querétaro, Querétaro", "u": "municipio/queretaro.html", "c": 197}, {"n": "Mexicali, Baja California", "u": "municipio/mexicali.html", "c": 187}, {"n": "Culiacán, Sinaloa", "u": "municipio/culiacan.html", "c": 186}, {"n": "Torreón, Coahuila", "u": "municipio/torreon.html", "c": 184}, {"n": "Ciudad Juárez, Chihuahua", "u": "municipio/ciudad-juarez.html", "c": 181}, {"n": "León, Guanajuato", "u": "municipio/leon.html", "c": 181}, {"n": "Aguascalientes, Aguascalientes", "u": "municipio/aguascalientes.html", "c": 170}, {"n": "Hermosillo, Sonora", "u": "municipio/hermosillo.html", "c": 153}, {"n": "Reynosa, Tamaulipas", "u": "municipio/reynosa.html", "c": 150}, {"n": "Saltillo, Coahuila", "u": "municipio/saltillo.html", "c": 140}, {"n": "Veracruz, Veracruz", "u": "municipio/veracruz.html", "c": 138}, {"n": "Toluca, Estado de México", "u": "municipio/toluca.html", "c": 135}, {"n": "Chihuahua, Chihuahua", "u": "municipio/chihuahua.html", "c": 133}, {"n": "Ecatepec de Morelos, Estado de México", "u": "municipio/ecatepec-de-morelos.html", "c": 128}, {"n": "San Luis Potosí, San Luis Potosí", "u": "municipio/san-luis-potosi.html", "c": 125}, {"n": "Guadalajara, Jalisco", "u": "municipio/guadalajara.html", "c": 120}, {"n": "Cancún (Benito Juárez), Quintana Roo", "u": "municipio/cancun.html", "c": 112}, {"n": "Guadalupe, Nuevo León", "u": "municipio/guadalupe-nl.html", "c": 108}, {"n": "Zapopan, Jalisco", "u": "municipio/zapopan.html", "c": 108}, {"n": "Morelia, Michoacán", "u": "municipio/morelia.html", "c": 104}, {"n": "Cuautitlán Izcalli, Estado de México", "u": "municipio/cuautitlan-izcalli.html", "c": 104}, {"n": "Monterrey, Nuevo León", "u": "municipio/monterrey.html", "c": 99}, {"n": "Celaya, Guanajuato", "u": "municipio/celaya.html", "c": 97}, {"n": "Chalco, Estado de México", "u": "municipio/chalco.html", "c": 87}, {"n": "Tlajomulco de Zúñiga, Jalisco", "u": "municipio/tlajomulco-de-zuniga.html", "c": 86}, {"n": "Matamoros, Tamaulipas", "u": "municipio/matamoros.html", "c": 85}, {"n": "Apodaca, Nuevo León", "u": "municipio/apodaca.html", "c": 85}, {"n": "Tampico, Tamaulipas", "u": "municipio/tampico.html", "c": 85}, {"n": "Los Mochis (Ahome), Sinaloa", "u": "municipio/los-mochis.html", "c": 84}, {"n": "San Pedro Tlaquepaque, Jalisco", "u": "municipio/tlaquepaque.html", "c": 84}, {"n": "Irapuato, Guanajuato", "u": "municipio/irapuato.html", "c": 82}, {"n": "Ciudad Obregón (Cajeme), Sonora", "u": "municipio/ciudad-obregon.html", "c": 79}, {"n": "San Nicolás de los Garza, Nuevo León", "u": "municipio/san-nicolas-de-los-garza.html", "c": 78}, {"n": "Metepec, Estado de México", "u": "municipio/metepec.html", "c": 72}, {"n": "Mazatlán, Sinaloa", "u": "municipio/mazatlan.html", "c": 66}, {"n": "Ensenada, Baja California", "u": "municipio/ensenada.html", "c": 64}, {"n": "General Escobedo, Nuevo León", "u": "municipio/escobedo.html", "c": 64}, {"n": "Gustavo A. Madero, Ciudad de México (CDMX)", "u": "municipio/gustavo-a-madero.html", "c": 64}, {"n": "Oaxaca de Juárez, Oaxaca", "u": "municipio/oaxaca-de-juarez.html", "c": 64}, {"n": "Puerto Vallarta, Jalisco", "u": "municipio/puerto-vallarta.html", "c": 62}, {"n": "Xalapa, Veracruz", "u": "municipio/xalapa.html", "c": 62}, {"n": "Coatzacoalcos, Veracruz", "u": "municipio/coatzacoalcos.html", "c": 61}, {"n": "Tlalnepantla de Baz, Estado de México", "u": "municipio/tlalnepantla-de-baz.html", "c": 59}, {"n": "Tecámac, Estado de México", "u": "municipio/tecamac.html", "c": 56}, {"n": "Nezahualcóyotl, Estado de México", "u": "municipio/nezahualcoyotl.html", "c": 55}, {"n": "San Andrés Cholula, Puebla", "u": "municipio/san-andres-cholula.html", "c": 53}, {"n": "Tonalá, Jalisco", "u": "municipio/tonala.html", "c": 52}, {"n": "El Marqués, Querétaro", "u": "municipio/el-marques.html", "c": 51}, {"n": "Cuauhtémoc, Ciudad de México (CDMX)", "u": "municipio/cuauhtemoc-cdmx.html", "c": 48}, {"n": "Benito Juárez, Ciudad de México (CDMX)", "u": "municipio/benito-juarez-cdmx.html", "c": 48}, {"n": "Santa Catarina, Nuevo León", "u": "municipio/santa-catarina.html", "c": 46}, {"n": "Chimalhuacán, Estado de México", "u": "municipio/chimalhuacan.html", "c": 46}, {"n": "Salamanca, Guanajuato", "u": "municipio/salamanca.html", "c": 46}, {"n": "San Juan del Río, Querétaro", "u": "municipio/san-juan-del-rio.html", "c": 45}, {"n": "Uruapan, Michoacán", "u": "municipio/uruapan.html", "c": 45}, {"n": "Playa del Carmen (Solidaridad), Quintana Roo", "u": "municipio/playa-del-carmen.html", "c": 43}, {"n": "Álvaro Obregón, Ciudad de México (CDMX)", "u": "municipio/alvaro-obregon.html", "c": 41}, {"n": "Atizapán de Zaragoza, Estado de México", "u": "municipio/atizapan-de-zaragoza.html", "c": 38}, {"n": "Iztapalapa, Ciudad de México (CDMX)", "u": "municipio/iztapalapa.html", "c": 33}, {"n": "Tehuacán, Puebla", "u": "municipio/tehuacan.html", "c": 33}, {"n": "Naucalpan de Juárez, Estado de México", "u": "municipio/naucalpan-de-juarez.html", "c": 32}, {"n": "Chetumal (Othón P. Blanco), Quintana Roo", "u": "municipio/chetumal.html", "c": 29}, {"n": "Texcoco, Estado de México", "u": "municipio/texcoco.html", "c": 29}, {"n": "Miguel Hidalgo, Ciudad de México (CDMX)", "u": "municipio/miguel-hidalgo.html", "c": 28}, {"n": "Cuajimalpa de Morelos, Ciudad de México (CDMX)", "u": "municipio/cuajimalpa.html", "c": 28}, {"n": "Coyoacán, Ciudad de México (CDMX)", "u": "municipio/coyoacan.html", "c": 27}, {"n": "Venustiano Carranza, Ciudad de México (CDMX)", "u": "municipio/venustiano-carranza.html", "c": 26}, {"n": "Iztacalco, Ciudad de México (CDMX)", "u": "municipio/iztacalco.html", "c": 22}, {"n": "San Pedro Garza García, Nuevo León", "u": "municipio/san-pedro-garza-garcia.html", "c": 21}, {"n": "Azcapotzalco, Ciudad de México (CDMX)", "u": "municipio/azcapotzalco.html", "c": 21}, {"n": "Tláhuac, Ciudad de México (CDMX)", "u": "municipio/tlahuac.html", "c": 19}, {"n": "La Magdalena Contreras, Ciudad de México (CDMX)", "u": "municipio/magdalena-contreras.html", "c": 12}, {"n": "Tlalpan, Ciudad de México (CDMX)", "u": "municipio/tlalpan.html", "c": 11}, {"n": "Xochimilco, Ciudad de México (CDMX)", "u": "municipio/xochimilco.html", "c": 10}];</script>
+<footer><div class="wrap">GasolinasHoy México · Fuente oficial: Comisión Reguladora de Energía (CRE, 06/12/2026 11:04).<div class="gh-footer-links"><a href="sobre-nosotros.html">Sobre nosotros</a><a href="contacto.html">Contacto</a><a href="aviso-legal.html">Aviso Legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a></div></div></footer>
 <div id="ghCookieBanner" class="gh-cookie-banner" hidden><span>Usamos almacenamiento local técnico y cookies publicitarias de terceros (Google AdSense) si las aceptas. <a href="cookies.html">Política de Cookies</a></span><div style="display:flex;gap:8px;"><button type="button" class="fuel-btn active" onclick="setGhCookie('accepted')">Aceptar</button><button type="button" class="fuel-btn" onclick="setGhCookie('rejected')">Rechazar</button></div></div>
-<script src="assets/app.js?v=20261206v1"></script>
+<script src="assets/app.js?v=20261206v2"></script>
 </body></html>

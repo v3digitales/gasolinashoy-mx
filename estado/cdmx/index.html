@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gasolineras baratas en Ciudad de México (CDMX) hoy · Precios CRE</title>
-  <meta name="description" content="Consulta las estaciones de servicio más económicas en Ciudad de México (CDMX). Regular $23.72 MXN/L.">
+  <meta name="description" content="Consulta las estaciones de servicio más económicas en Ciudad de México (CDMX) y filtra por municipio o alcaldía. Regular $23.76 MXN/L.">
   <link rel="canonical" href="https://mx.gasolinashoy.com/estado/cdmx/">
   <meta property="og:locale" content="es_MX">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Gasolineras baratas en Ciudad de México (CDMX) hoy · Precios CRE">
-  <meta property="og:description" content="Consulta las estaciones de servicio más económicas en Ciudad de México (CDMX). Regular $23.72 MXN/L.">
+  <meta property="og:description" content="Consulta las estaciones de servicio más económicas en Ciudad de México (CDMX) y filtra por municipio o alcaldía. Regular $23.76 MXN/L.">
   <meta property="og:url" content="https://mx.gasolinashoy.com/estado/cdmx/">
   <meta property="og:site_name" content="GasolinasHoy México">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/style.css?v=20261206v1">
+  <link rel="stylesheet" href="../../assets/style.css?v=20261206v2">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5933333162299846" crossorigin="anonymous"></script>
   
 </head>
@@ -30,39 +30,51 @@
       <a class="active" href="../../index.html#buscador"><span class="gr-nav-dot"></span> Buscador</a>
       <a href="../../index.html#ranking">Ranking nacional</a>
       <a href="../../index.html#estados">Estados</a>
+      <a href="../../index.html#municipios">Municipios</a>
     </nav>
     <a class="gr-nav-btn" href="../../index.html#buscador">Comparar ahora <span class="gr-arrow">→</span></a>
   </header>
 </div>
 <main class="wrap" style="padding-top:24px;">
   <h1>Gasolineras en Ciudad de México (CDMX)</h1>
-  <p class="lead">Estaciones analizadas: <strong>1648</strong> · Media Regular: <strong class="mono">$23.72 MXN/L</strong> · Premium: <strong class="mono">$28.42 MXN/L</strong> · Diésel: <strong class="mono">$26.97 MXN/L</strong></p>
-  <div id="media-ref" data-regular="23.72" data-premium="28.42" data-diesel="26.97"></div>
+  <p class="lead">Estaciones analizadas: <strong>1014</strong> · Media Regular: <strong class="mono">$23.76 MXN/L</strong> · Premium: <strong class="mono">$28.42 MXN/L</strong> · Diésel: <strong class="mono">$26.98 MXN/L</strong></p>
+  <div id="media-ref" data-regular="23.76" data-premium="28.42" data-diesel="26.98"></div>
   <div class="fuel-tabs">
     <button type="button" class="fuel-btn active" data-fuel="regular">Gasolina Regular</button>
     <button type="button" class="fuel-btn" data-fuel="premium">Gasolina Premium</button>
     <button type="button" class="fuel-btn" data-fuel="diesel">Diésel</button>
   </div>
-  <div class="stations-list"><article class="station-card" data-regular="19.25" data-premium="20.49" data-diesel="20.35">
-  <div>
-    <div class="station-brand">ORIGAS S.A. DE C.V.</div>
-    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/1992/EXP/ES/2015</div>
-    <div class="station-meta">
-      <span>Regular: <strong class="mono">$19.25</strong></span>
-      <span>Premium: <strong class="mono">$20.49</strong></span>
-      <span>Diésel: <strong class="mono">$20.35</strong></span>
+  <div class="controls-panel" style="grid-template-columns: 1fr 1fr; margin-bottom: 16px;">
+    <div class="ctrl">
+      <label for="filter-municipio">Filtrar por Municipio / Alcaldía</label>
+      <select id="filter-municipio">
+        <option value="">Todos (15 municipios/alcaldías)</option>
+        <option value="azcapotzalco">Azcapotzalco (21)</option>
+<option value="benito-juarez-cdmx">Benito Juárez (48)</option>
+<option value="coyoacan">Coyoacán (27)</option>
+<option value="cuajimalpa">Cuajimalpa de Morelos (28)</option>
+<option value="cuauhtemoc-cdmx">Cuauhtémoc (48)</option>
+<option value="gustavo-a-madero">Gustavo A. Madero (64)</option>
+<option value="iztacalco">Iztacalco (22)</option>
+<option value="iztapalapa">Iztapalapa (33)</option>
+<option value="magdalena-contreras">La Magdalena Contreras (12)</option>
+<option value="miguel-hidalgo">Miguel Hidalgo (28)</option>
+<option value="tlalpan">Tlalpan (11)</option>
+<option value="tlahuac">Tláhuac (19)</option>
+<option value="venustiano-carranza">Venustiano Carranza (26)</option>
+<option value="xochimilco">Xochimilco (10)</option>
+<option value="alvaro-obregon">Álvaro Obregón (41)</option>
+      </select>
+    </div>
+    <div class="ctrl">
+      <label for="calc-litros">Tamaño de tanque (litros)</label>
+      <input id="calc-litros" type="number" min="10" max="150" value="45">
     </div>
   </div>
-  <div class="price-box">
-    <div class="price-val mono">$19.25 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-4.47 MXN/L · Ahorras $201.15 MXN</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.26609,-98.85302" data-apple-href="https://maps.apple.com/?daddr=19.26609,-98.85302&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
-  </div>
-</article>
-<article class="station-card" data-regular="20.58" data-premium="26.78" data-diesel="0.00">
+  <div class="stations-list"><article class="station-card" data-municipio="alvaro-obregon" data-regular="20.58" data-premium="26.78" data-diesel="0.00">
   <div>
     <div class="station-brand">GAZPRO, S.A. DE C.V.</div>
-    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/25502/EXP/ES/2024</div>
+    <div class="station-addr">Álvaro Obregón, Ciudad de México (CDMX) · Permiso CRE: PL/25502/EXP/ES/2024</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$20.58</strong></span>
       <span>Premium: <strong class="mono">$26.78</strong></span>
@@ -71,14 +83,14 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">$20.58 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-3.14 MXN/L · Ahorras $141.30 MXN</span></div>
+    <div><span class="badge badge-cheap diff-badge">-3.18 MXN/L · Ahorras $143.10 MXN</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.3635,-99.18496" data-apple-href="https://maps.apple.com/?daddr=19.3635,-99.18496&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="20.99" data-premium="23.99" data-diesel="26.49">
+<article class="station-card" data-municipio="alvaro-obregon" data-regular="20.99" data-premium="23.99" data-diesel="26.49">
   <div>
     <div class="station-brand">COMBUSTIBLES DE ORIENTE SA DE CV</div>
-    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/24950/EXP/ES/2023</div>
+    <div class="station-addr">Álvaro Obregón, Ciudad de México (CDMX) · Permiso CRE: PL/24950/EXP/ES/2023</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$20.99</strong></span>
       <span>Premium: <strong class="mono">$23.99</strong></span>
@@ -87,14 +99,14 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">$20.99 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-2.73 MXN/L · Ahorras $122.85 MXN</span></div>
+    <div><span class="badge badge-cheap diff-badge">-2.77 MXN/L · Ahorras $124.65 MXN</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.3629,-99.1898" data-apple-href="https://maps.apple.com/?daddr=19.3629,-99.1898&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="21.19" data-premium="24.90" data-diesel="24.99">
+<article class="station-card" data-municipio="alvaro-obregon" data-regular="21.19" data-premium="24.90" data-diesel="24.99">
   <div>
     <div class="station-brand">COMBUSTIBLES JT.VP. SOCIEDAD ANONIMA DE CAPITAL VARIABLE</div>
-    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/24602/EXP/ES/2022</div>
+    <div class="station-addr">Álvaro Obregón, Ciudad de México (CDMX) · Permiso CRE: PL/24602/EXP/ES/2022</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$21.19</strong></span>
       <span>Premium: <strong class="mono">$24.90</strong></span>
@@ -103,14 +115,14 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">$21.19 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-2.53 MXN/L · Ahorras $113.85 MXN</span></div>
+    <div><span class="badge badge-cheap diff-badge">-2.57 MXN/L · Ahorras $115.65 MXN</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.36471,-99.18642" data-apple-href="https://maps.apple.com/?daddr=19.36471,-99.18642&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="21.89" data-premium="26.99" data-diesel="0.00">
+<article class="station-card" data-municipio="alvaro-obregon" data-regular="21.89" data-premium="26.99" data-diesel="0.00">
   <div>
     <div class="station-brand">Grupo Inmobiliario Baybarr S.A. de C.V.</div>
-    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/24955/EXP/ES/2023</div>
+    <div class="station-addr">Álvaro Obregón, Ciudad de México (CDMX) · Permiso CRE: PL/24955/EXP/ES/2023</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$21.89</strong></span>
       <span>Premium: <strong class="mono">$26.99</strong></span>
@@ -119,62 +131,14 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">$21.89 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.83 MXN/L · Ahorras $82.35 MXN</span></div>
+    <div><span class="badge badge-cheap diff-badge">-1.87 MXN/L · Ahorras $84.15 MXN</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.36268,-99.19052" data-apple-href="https://maps.apple.com/?daddr=19.36268,-99.19052&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="21.99" data-premium="27.99" data-diesel="26.99">
-  <div>
-    <div class="station-brand">CONBUSCAN, S.A. DE C.V.</div>
-    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/24900/EXP/ES/2023</div>
-    <div class="station-meta">
-      <span>Regular: <strong class="mono">$21.99</strong></span>
-      <span>Premium: <strong class="mono">$27.99</strong></span>
-      <span>Diésel: <strong class="mono">$26.99</strong></span>
-    </div>
-  </div>
-  <div class="price-box">
-    <div class="price-val mono">$21.99 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.73 MXN/L · Ahorras $77.85 MXN</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.25209,-98.9048" data-apple-href="https://maps.apple.com/?daddr=19.25209,-98.9048&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
-  </div>
-</article>
-<article class="station-card" data-regular="22.10" data-premium="25.90" data-diesel="25.90">
-  <div>
-    <div class="station-brand">SERVICIO VILLAMANIN S.A. DE C.V.</div>
-    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/3552/EXP/ES/2015</div>
-    <div class="station-meta">
-      <span>Regular: <strong class="mono">$22.10</strong></span>
-      <span>Premium: <strong class="mono">$25.90</strong></span>
-      <span>Diésel: <strong class="mono">$25.90</strong></span>
-    </div>
-  </div>
-  <div class="price-box">
-    <div class="price-val mono">$22.10 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.62 MXN/L · Ahorras $72.90 MXN</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.28573,-98.94139" data-apple-href="https://maps.apple.com/?daddr=19.28573,-98.94139&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
-  </div>
-</article>
-<article class="station-card" data-regular="22.37" data-premium="27.47" data-diesel="26.97">
-  <div>
-    <div class="station-brand">ESTEFANIA PÉREZ RUIZ</div>
-    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/3048/EXP/ES/2015</div>
-    <div class="station-meta">
-      <span>Regular: <strong class="mono">$22.37</strong></span>
-      <span>Premium: <strong class="mono">$27.47</strong></span>
-      <span>Diésel: <strong class="mono">$26.97</strong></span>
-    </div>
-  </div>
-  <div class="price-box">
-    <div class="price-val mono">$22.37 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.35 MXN/L · Ahorras $60.75 MXN</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.29848,-98.93945" data-apple-href="https://maps.apple.com/?daddr=19.29848,-98.93945&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
-  </div>
-</article>
-<article class="station-card" data-regular="22.59" data-premium="24.99" data-diesel="0.00">
+<article class="station-card" data-municipio="coyoacan" data-regular="22.59" data-premium="24.99" data-diesel="0.00">
   <div>
     <div class="station-brand">BP ESTACIONES Y SERVICIOS ENERGÉTICOS S.A. DE C.V.</div>
-    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/1553/EXP/ES/2015</div>
+    <div class="station-addr">Coyoacán, Ciudad de México (CDMX) · Permiso CRE: PL/1553/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$22.59</strong></span>
       <span>Premium: <strong class="mono">$24.99</strong></span>
@@ -183,14 +147,14 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">$22.59 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.13 MXN/L · Ahorras $50.85 MXN</span></div>
+    <div><span class="badge badge-cheap diff-badge">-1.17 MXN/L · Ahorras $52.65 MXN</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.33902,-99.12736" data-apple-href="https://maps.apple.com/?daddr=19.33902,-99.12736&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="22.59" data-premium="27.99" data-diesel="0.00">
+<article class="station-card" data-municipio="venustiano-carranza" data-regular="22.59" data-premium="27.99" data-diesel="0.00">
   <div>
     <div class="station-brand">CORPORACIÓN GASOLINERA MILLENIUM S.A. DE C.V.</div>
-    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/8939/EXP/ES/2015</div>
+    <div class="station-addr">Venustiano Carranza, Ciudad de México (CDMX) · Permiso CRE: PL/8939/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$22.59</strong></span>
       <span>Premium: <strong class="mono">$27.99</strong></span>
@@ -199,14 +163,14 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">$22.59 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.13 MXN/L · Ahorras $50.85 MXN</span></div>
+    <div><span class="badge badge-cheap diff-badge">-1.17 MXN/L · Ahorras $52.65 MXN</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.43856,-99.119" data-apple-href="https://maps.apple.com/?daddr=19.43856,-99.119&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="22.59" data-premium="27.99" data-diesel="0.00">
+<article class="station-card" data-municipio="cuauhtemoc-cdmx" data-regular="22.59" data-premium="27.99" data-diesel="0.00">
   <div>
     <div class="station-brand">CONSORCIO GASOLINERO PLUS S.A. DE C.V.</div>
-    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/3203/EXP/ES/2015</div>
+    <div class="station-addr">Cuauhtémoc, Ciudad de México (CDMX) · Permiso CRE: PL/3203/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$22.59</strong></span>
       <span>Premium: <strong class="mono">$27.99</strong></span>
@@ -215,206 +179,14 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">$22.59 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.13 MXN/L · Ahorras $50.85 MXN</span></div>
+    <div><span class="badge badge-cheap diff-badge">-1.17 MXN/L · Ahorras $52.65 MXN</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.44662,-99.1388" data-apple-href="https://maps.apple.com/?daddr=19.44662,-99.1388&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="22.59" data-premium="27.29" data-diesel="23.69">
-  <div>
-    <div class="station-brand">SERVICIOS SIMPA S.A. DE C.V.</div>
-    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/10251/EXP/ES/2015</div>
-    <div class="station-meta">
-      <span>Regular: <strong class="mono">$22.59</strong></span>
-      <span>Premium: <strong class="mono">$27.29</strong></span>
-      <span>Diésel: <strong class="mono">$23.69</strong></span>
-    </div>
-  </div>
-  <div class="price-box">
-    <div class="price-val mono">$22.59 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.13 MXN/L · Ahorras $50.85 MXN</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.6689,-99.18098" data-apple-href="https://maps.apple.com/?daddr=19.6689,-99.18098&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
-  </div>
-</article>
-<article class="station-card" data-regular="22.59" data-premium="27.99" data-diesel="0.00">
-  <div>
-    <div class="station-brand">GASOFAR S.A. DE C.V.</div>
-    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/12866/EXP/ES/2015</div>
-    <div class="station-meta">
-      <span>Regular: <strong class="mono">$22.59</strong></span>
-      <span>Premium: <strong class="mono">$27.99</strong></span>
-      <span>Diésel: <strong class="mono">—</strong></span>
-    </div>
-  </div>
-  <div class="price-box">
-    <div class="price-val mono">$22.59 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.13 MXN/L · Ahorras $50.85 MXN</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.66992,-99.17552" data-apple-href="https://maps.apple.com/?daddr=19.66992,-99.17552&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
-  </div>
-</article>
-<article class="station-card" data-regular="22.59" data-premium="27.99" data-diesel="0.00">
-  <div>
-    <div class="station-brand">HIDROSINA PLUS S. A. P. I. DE C.V.</div>
-    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/20450/EXP/ES/2017</div>
-    <div class="station-meta">
-      <span>Regular: <strong class="mono">$22.59</strong></span>
-      <span>Premium: <strong class="mono">$27.99</strong></span>
-      <span>Diésel: <strong class="mono">—</strong></span>
-    </div>
-  </div>
-  <div class="price-box">
-    <div class="price-val mono">$22.59 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.13 MXN/L · Ahorras $50.85 MXN</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.67027,-99.18439" data-apple-href="https://maps.apple.com/?daddr=19.67027,-99.18439&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
-  </div>
-</article>
-<article class="station-card" data-regular="22.59" data-premium="27.99" data-diesel="0.00">
-  <div>
-    <div class="station-brand">COMPAÑIA DE SERVICIOS EL RISCO, S.A. DE C.V.</div>
-    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/24370/EXP/ES/2022</div>
-    <div class="station-meta">
-      <span>Regular: <strong class="mono">$22.59</strong></span>
-      <span>Premium: <strong class="mono">$27.99</strong></span>
-      <span>Diésel: <strong class="mono">—</strong></span>
-    </div>
-  </div>
-  <div class="price-box">
-    <div class="price-val mono">$22.59 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.13 MXN/L · Ahorras $50.85 MXN</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.41049,-98.9264" data-apple-href="https://maps.apple.com/?daddr=19.41049,-98.9264&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
-  </div>
-</article>
-<article class="station-card" data-regular="22.59" data-premium="27.99" data-diesel="0.00">
-  <div>
-    <div class="station-brand">HIDROSINA PLUS S.A.P.I. DE C.V.</div>
-    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/25164/EXP/ES/2023</div>
-    <div class="station-meta">
-      <span>Regular: <strong class="mono">$22.59</strong></span>
-      <span>Premium: <strong class="mono">$27.99</strong></span>
-      <span>Diésel: <strong class="mono">—</strong></span>
-    </div>
-  </div>
-  <div class="price-box">
-    <div class="price-val mono">$22.59 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.13 MXN/L · Ahorras $50.85 MXN</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.63156,-99.11918" data-apple-href="https://maps.apple.com/?daddr=19.63156,-99.11918&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
-  </div>
-</article>
-<article class="station-card" data-regular="22.59" data-premium="27.99" data-diesel="0.00">
-  <div>
-    <div class="station-brand">HIDROSINA PLUS, S.A.P.I. DE C.V.</div>
-    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/25760/EXP/ES/2024</div>
-    <div class="station-meta">
-      <span>Regular: <strong class="mono">$22.59</strong></span>
-      <span>Premium: <strong class="mono">$27.99</strong></span>
-      <span>Diésel: <strong class="mono">—</strong></span>
-    </div>
-  </div>
-  <div class="price-box">
-    <div class="price-val mono">$22.59 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.13 MXN/L · Ahorras $50.85 MXN</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.29906,-98.88345" data-apple-href="https://maps.apple.com/?daddr=19.29906,-98.88345&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
-  </div>
-</article>
-<article class="station-card" data-regular="22.68" data-premium="27.99" data-diesel="26.94">
-  <div>
-    <div class="station-brand">SOLUCIONES P&amp;L, S.A.P.I. DE C. V.</div>
-    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/4659/EXP/ES/2015</div>
-    <div class="station-meta">
-      <span>Regular: <strong class="mono">$22.68</strong></span>
-      <span>Premium: <strong class="mono">$27.99</strong></span>
-      <span>Diésel: <strong class="mono">$26.94</strong></span>
-    </div>
-  </div>
-  <div class="price-box">
-    <div class="price-val mono">$22.68 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.04 MXN/L · Ahorras $46.80 MXN</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.41421,-99.03183" data-apple-href="https://maps.apple.com/?daddr=19.41421,-99.03183&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
-  </div>
-</article>
-<article class="station-card" data-regular="22.69" data-premium="27.69" data-diesel="26.95">
-  <div>
-    <div class="station-brand">SERVICIO MADELL S.A. DE C.V.</div>
-    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/2201/EXP/ES/2015</div>
-    <div class="station-meta">
-      <span>Regular: <strong class="mono">$22.69</strong></span>
-      <span>Premium: <strong class="mono">$27.69</strong></span>
-      <span>Diésel: <strong class="mono">$26.95</strong></span>
-    </div>
-  </div>
-  <div class="price-box">
-    <div class="price-val mono">$22.69 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.03 MXN/L · Ahorras $46.35 MXN</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.42437,-98.96779" data-apple-href="https://maps.apple.com/?daddr=19.42437,-98.96779&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
-  </div>
-</article>
-<article class="station-card" data-regular="22.69" data-premium="27.78" data-diesel="0.00">
-  <div>
-    <div class="station-brand">SERVICIO ARYCLA S.A. DE C.V.</div>
-    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/2425/EXP/ES/2015</div>
-    <div class="station-meta">
-      <span>Regular: <strong class="mono">$22.69</strong></span>
-      <span>Premium: <strong class="mono">$27.78</strong></span>
-      <span>Diésel: <strong class="mono">—</strong></span>
-    </div>
-  </div>
-  <div class="price-box">
-    <div class="price-val mono">$22.69 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.03 MXN/L · Ahorras $46.35 MXN</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.41557,-99.02966" data-apple-href="https://maps.apple.com/?daddr=19.41557,-99.02966&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
-  </div>
-</article>
-<article class="station-card" data-regular="22.69" data-premium="27.99" data-diesel="0.00">
-  <div>
-    <div class="station-brand">CORPORACIÓN GASOLINERA MILLENIUM, S.A. DE C.V.</div>
-    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/21440/EXP/ES/2018</div>
-    <div class="station-meta">
-      <span>Regular: <strong class="mono">$22.69</strong></span>
-      <span>Premium: <strong class="mono">$27.99</strong></span>
-      <span>Diésel: <strong class="mono">—</strong></span>
-    </div>
-  </div>
-  <div class="price-box">
-    <div class="price-val mono">$22.69 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.03 MXN/L · Ahorras $46.35 MXN</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.67259,-99.16528" data-apple-href="https://maps.apple.com/?daddr=19.67259,-99.16528&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
-  </div>
-</article>
-<article class="station-card" data-regular="22.69" data-premium="27.99" data-diesel="0.00">
-  <div>
-    <div class="station-brand">HIDROSINA PLUS, S.A.P.I. DE C.V.</div>
-    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/21446/EXP/ES/2018</div>
-    <div class="station-meta">
-      <span>Regular: <strong class="mono">$22.69</strong></span>
-      <span>Premium: <strong class="mono">$27.99</strong></span>
-      <span>Diésel: <strong class="mono">—</strong></span>
-    </div>
-  </div>
-  <div class="price-box">
-    <div class="price-val mono">$22.69 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.03 MXN/L · Ahorras $46.35 MXN</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.62113,-99.16563" data-apple-href="https://maps.apple.com/?daddr=19.62113,-99.16563&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
-  </div>
-</article>
-<article class="station-card" data-regular="22.70" data-premium="26.90" data-diesel="26.70">
-  <div>
-    <div class="station-brand">SÚPER GASOLINERA TECAMACHALCO LOS REYES S.A. DE C.V.</div>
-    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/2755/EXP/ES/2015</div>
-    <div class="station-meta">
-      <span>Regular: <strong class="mono">$22.70</strong></span>
-      <span>Premium: <strong class="mono">$26.90</strong></span>
-      <span>Diésel: <strong class="mono">$26.70</strong></span>
-    </div>
-  </div>
-  <div class="price-box">
-    <div class="price-val mono">$22.70 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-1.02 MXN/L · Ahorras $45.90 MXN</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.35609,-98.95779" data-apple-href="https://maps.apple.com/?daddr=19.35609,-98.95779&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
-  </div>
-</article>
-<article class="station-card" data-regular="22.77" data-premium="27.47" data-diesel="0.00">
+<article class="station-card" data-municipio="iztacalco" data-regular="22.77" data-premium="27.47" data-diesel="0.00">
   <div>
     <div class="station-brand">RAFAEL HERNÁNDEZ LÓPEZ</div>
-    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/6363/EXP/ES/2015</div>
+    <div class="station-addr">Iztacalco, Ciudad de México (CDMX) · Permiso CRE: PL/6363/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$22.77</strong></span>
       <span>Premium: <strong class="mono">$27.47</strong></span>
@@ -423,29 +195,540 @@
   </div>
   <div class="price-box">
     <div class="price-val mono">$22.77 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-0.95 MXN/L · Ahorras $42.75 MXN</span></div>
+    <div><span class="badge badge-cheap diff-badge">-0.99 MXN/L · Ahorras $44.55 MXN</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.39263,-99.12243" data-apple-href="https://maps.apple.com/?daddr=19.39263,-99.12243&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="22.79" data-premium="28.59" data-diesel="0.00">
+<article class="station-card" data-municipio="coyoacan" data-regular="22.79" data-premium="27.39" data-diesel="0.00">
   <div>
-    <div class="station-brand">GAS BOSQUES DEL LAGO S.A. DE C.V.</div>
-    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/1510/EXP/ES/2015</div>
+    <div class="station-brand">SERVICIO ESTRIUNFOLI, S.A. DE C.V.</div>
+    <div class="station-addr">Coyoacán, Ciudad de México (CDMX) · Permiso CRE: PL/25759/EXP/ES/2024</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$22.79</strong></span>
-      <span>Premium: <strong class="mono">$28.59</strong></span>
+      <span>Premium: <strong class="mono">$27.39</strong></span>
       <span>Diésel: <strong class="mono">—</strong></span>
     </div>
   </div>
   <div class="price-box">
     <div class="price-val mono">$22.79 MXN/L</div>
-    <div><span class="badge badge-cheap diff-badge">-0.93 MXN/L · Ahorras $41.85 MXN</span></div>
-    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.61763,-99.23813" data-apple-href="https://maps.apple.com/?daddr=19.61763,-99.23813&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+    <div><span class="badge badge-cheap diff-badge">-0.97 MXN/L · Ahorras $43.65 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.32571,-99.13842" data-apple-href="https://maps.apple.com/?daddr=19.32571,-99.13842&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="coyoacan" data-regular="22.85" data-premium="27.70" data-diesel="26.80">
+  <div>
+    <div class="station-brand">ESTACIÓN DE SERVICIO 0210 S.A. DE C.V.</div>
+    <div class="station-addr">Coyoacán, Ciudad de México (CDMX) · Permiso CRE: PL/7149/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.85</strong></span>
+      <span>Premium: <strong class="mono">$27.70</strong></span>
+      <span>Diésel: <strong class="mono">$26.80</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.85 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.91 MXN/L · Ahorras $40.95 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.29772,-99.15164" data-apple-href="https://maps.apple.com/?daddr=19.29772,-99.15164&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="xochimilco" data-regular="22.88" data-premium="0.00" data-diesel="26.98">
+  <div>
+    <div class="station-brand">CONTROL MOBILE S.O.S., S.A. DE C.V.</div>
+    <div class="station-addr">Xochimilco, Ciudad de México (CDMX) · Permiso CRE: PL/22554/EXP/ES/MM/2019</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.88</strong></span>
+      <span>Premium: <strong class="mono">—</strong></span>
+      <span>Diésel: <strong class="mono">$26.98</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.88 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.88 MXN/L · Ahorras $39.60 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.26043,-99.11184" data-apple-href="https://maps.apple.com/?daddr=19.26043,-99.11184&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="iztacalco" data-regular="22.89" data-premium="27.59" data-diesel="0.00">
+  <div>
+    <div class="station-brand">SERVICIOS SIMPA S.A. DE C.V.</div>
+    <div class="station-addr">Iztacalco, Ciudad de México (CDMX) · Permiso CRE: PL/9714/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.89</strong></span>
+      <span>Premium: <strong class="mono">$27.59</strong></span>
+      <span>Diésel: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.89 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.87 MXN/L · Ahorras $39.15 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.39779,-99.11678" data-apple-href="https://maps.apple.com/?daddr=19.39779,-99.11678&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="" data-regular="22.89" data-premium="27.99" data-diesel="0.00">
+  <div>
+    <div class="station-brand">SÚPER SERVICIO LAS AGUILAS S.A. DE C.V.</div>
+    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/9432/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.89</strong></span>
+      <span>Premium: <strong class="mono">$27.99</strong></span>
+      <span>Diésel: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.89 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.87 MXN/L · Ahorras $39.15 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.8038,-99.10625" data-apple-href="https://maps.apple.com/?daddr=19.8038,-99.10625&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="" data-regular="22.89" data-premium="27.99" data-diesel="26.79">
+  <div>
+    <div class="station-brand">SEBASJAL S.A. DE C.V.</div>
+    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/19278/EXP/ES/2016</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.89</strong></span>
+      <span>Premium: <strong class="mono">$27.99</strong></span>
+      <span>Diésel: <strong class="mono">$26.79</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.89 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.87 MXN/L · Ahorras $39.15 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.81081,-99.11169" data-apple-href="https://maps.apple.com/?daddr=19.81081,-99.11169&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="" data-regular="22.91" data-premium="27.45" data-diesel="26.69">
+  <div>
+    <div class="station-brand">TRACIDIECHO S.A. DE C.V.</div>
+    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/1075/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.91</strong></span>
+      <span>Premium: <strong class="mono">$27.45</strong></span>
+      <span>Diésel: <strong class="mono">$26.69</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.91 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.85 MXN/L · Ahorras $38.25 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=20.07348,-98.35064" data-apple-href="https://maps.apple.com/?daddr=20.07348,-98.35064&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="benito-juarez-cdmx" data-regular="22.95" data-premium="26.97" data-diesel="0.00">
+  <div>
+    <div class="station-brand">SERVICIO GASOLINERO XOLA S.A. DE C.V.</div>
+    <div class="station-addr">Benito Juárez, Ciudad de México (CDMX) · Permiso CRE: PL/1156/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.95</strong></span>
+      <span>Premium: <strong class="mono">$26.97</strong></span>
+      <span>Diésel: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.95 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.81 MXN/L · Ahorras $36.45 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.39553,-99.15357" data-apple-href="https://maps.apple.com/?daddr=19.39553,-99.15357&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="benito-juarez-cdmx" data-regular="22.95" data-premium="26.95" data-diesel="27.00">
+  <div>
+    <div class="station-brand">LENIGAS S.A. DE C.V.</div>
+    <div class="station-addr">Benito Juárez, Ciudad de México (CDMX) · Permiso CRE: PL/2789/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.95</strong></span>
+      <span>Premium: <strong class="mono">$26.95</strong></span>
+      <span>Diésel: <strong class="mono">$27.00</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.95 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.81 MXN/L · Ahorras $36.45 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.39673,-99.16231" data-apple-href="https://maps.apple.com/?daddr=19.39673,-99.16231&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="benito-juarez-cdmx" data-regular="22.95" data-premium="27.50" data-diesel="0.00">
+  <div>
+    <div class="station-brand">SERVICIOS SIMPA S.A. DE C.V.</div>
+    <div class="station-addr">Benito Juárez, Ciudad de México (CDMX) · Permiso CRE: PL/9673/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.95</strong></span>
+      <span>Premium: <strong class="mono">$27.50</strong></span>
+      <span>Diésel: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.95 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.81 MXN/L · Ahorras $36.45 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.38929,-99.15725" data-apple-href="https://maps.apple.com/?daddr=19.38929,-99.15725&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="" data-regular="22.96" data-premium="27.86" data-diesel="26.70">
+  <div>
+    <div class="station-brand">OPERADORA NEXTREMOR S.A. DE C.V.</div>
+    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/8971/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.96</strong></span>
+      <span>Premium: <strong class="mono">$27.86</strong></span>
+      <span>Diésel: <strong class="mono">$26.70</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.96 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.80 MXN/L · Ahorras $36.00 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.74194,-99.08971" data-apple-href="https://maps.apple.com/?daddr=19.74194,-99.08971&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="" data-regular="22.96" data-premium="27.66" data-diesel="26.70">
+  <div>
+    <div class="station-brand">IMPULSORA AUTOMOTRIZ LOMBANOS S.A. DE C.V.</div>
+    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/9290/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.96</strong></span>
+      <span>Premium: <strong class="mono">$27.66</strong></span>
+      <span>Diésel: <strong class="mono">$26.70</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.96 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.80 MXN/L · Ahorras $36.00 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.76951,-99.08735" data-apple-href="https://maps.apple.com/?daddr=19.76951,-99.08735&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="cuauhtemoc-cdmx" data-regular="22.97" data-premium="27.97" data-diesel="0.00">
+  <div>
+    <div class="station-brand">SERVICIO MÉRIDA S.A. DE C.V.</div>
+    <div class="station-addr">Cuauhtémoc, Ciudad de México (CDMX) · Permiso CRE: PL/2092/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.97</strong></span>
+      <span>Premium: <strong class="mono">$27.97</strong></span>
+      <span>Diésel: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.97 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.79 MXN/L · Ahorras $35.55 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.41905,-99.15728" data-apple-href="https://maps.apple.com/?daddr=19.41905,-99.15728&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="venustiano-carranza" data-regular="22.97" data-premium="27.97" data-diesel="26.99">
+  <div>
+    <div class="station-brand">SERVICIO MONCOBE S.A. DE C.V.</div>
+    <div class="station-addr">Venustiano Carranza, Ciudad de México (CDMX) · Permiso CRE: PL/7540/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.97</strong></span>
+      <span>Premium: <strong class="mono">$27.97</strong></span>
+      <span>Diésel: <strong class="mono">$26.99</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.97 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.79 MXN/L · Ahorras $35.55 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.414,-99.12818" data-apple-href="https://maps.apple.com/?daddr=19.414,-99.12818&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="" data-regular="22.97" data-premium="27.49" data-diesel="0.00">
+  <div>
+    <div class="station-brand">SERVI PLUS CESPEDES S.A DE C.V</div>
+    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/8567/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.97</strong></span>
+      <span>Premium: <strong class="mono">$27.49</strong></span>
+      <span>Diésel: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.97 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.79 MXN/L · Ahorras $35.55 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=20.11096,-98.72635" data-apple-href="https://maps.apple.com/?daddr=20.11096,-98.72635&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="" data-regular="22.97" data-premium="26.99" data-diesel="0.00">
+  <div>
+    <div class="station-brand">LATITUD 5 ESTRELLAS S.A. DE C.V.</div>
+    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/8452/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.97</strong></span>
+      <span>Premium: <strong class="mono">$26.99</strong></span>
+      <span>Diésel: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.97 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.79 MXN/L · Ahorras $35.55 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=20.07293,-98.79224" data-apple-href="https://maps.apple.com/?daddr=20.07293,-98.79224&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="venustiano-carranza" data-regular="22.97" data-premium="27.97" data-diesel="0.00">
+  <div>
+    <div class="station-brand">GASOLINERA PARIS, S.A. DE C.V.</div>
+    <div class="station-addr">Venustiano Carranza, Ciudad de México (CDMX) · Permiso CRE: PL/10857/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.97</strong></span>
+      <span>Premium: <strong class="mono">$27.97</strong></span>
+      <span>Diésel: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.97 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.79 MXN/L · Ahorras $35.55 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.42106,-99.1272" data-apple-href="https://maps.apple.com/?daddr=19.42106,-99.1272&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="" data-regular="22.97" data-premium="27.57" data-diesel="26.97">
+  <div>
+    <div class="station-brand">TICOMO, S.A. DE C.V.</div>
+    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/24007/EXP/ES/2022</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.97</strong></span>
+      <span>Premium: <strong class="mono">$27.57</strong></span>
+      <span>Diésel: <strong class="mono">$26.97</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.97 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.79 MXN/L · Ahorras $35.55 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=20.076,-98.75161" data-apple-href="https://maps.apple.com/?daddr=20.076,-98.75161&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="benito-juarez-cdmx" data-regular="22.98" data-premium="27.35" data-diesel="0.00">
+  <div>
+    <div class="station-brand">SERVICIO AUTOMOTRIZ XOLA S.A. DE C.V.</div>
+    <div class="station-addr">Benito Juárez, Ciudad de México (CDMX) · Permiso CRE: PL/7395/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.98</strong></span>
+      <span>Premium: <strong class="mono">$27.35</strong></span>
+      <span>Diésel: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.98 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.78 MXN/L · Ahorras $35.10 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.39431,-99.14152" data-apple-href="https://maps.apple.com/?daddr=19.39431,-99.14152&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="" data-regular="22.99" data-premium="27.69" data-diesel="26.89">
+  <div>
+    <div class="station-brand">CARBU EXPRESS S.A. DE C.V.</div>
+    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/1353/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.99</strong></span>
+      <span>Premium: <strong class="mono">$27.69</strong></span>
+      <span>Diésel: <strong class="mono">$26.89</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.77 MXN/L · Ahorras $34.65 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=20.12443,-98.77612" data-apple-href="https://maps.apple.com/?daddr=20.12443,-98.77612&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="" data-regular="22.99" data-premium="27.99" data-diesel="0.00">
+  <div>
+    <div class="station-brand">EGU S.A. DE C.V.</div>
+    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/1348/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.99</strong></span>
+      <span>Premium: <strong class="mono">$27.99</strong></span>
+      <span>Diésel: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.77 MXN/L · Ahorras $34.65 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=20.09288,-98.76225" data-apple-href="https://maps.apple.com/?daddr=20.09288,-98.76225&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="venustiano-carranza" data-regular="22.99" data-premium="27.99" data-diesel="0.00">
+  <div>
+    <div class="station-brand">SERVICIO MACARMEX S. A.</div>
+    <div class="station-addr">Venustiano Carranza, Ciudad de México (CDMX) · Permiso CRE: PL/1035/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.99</strong></span>
+      <span>Premium: <strong class="mono">$27.99</strong></span>
+      <span>Diésel: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.77 MXN/L · Ahorras $34.65 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.44016,-99.10468" data-apple-href="https://maps.apple.com/?daddr=19.44016,-99.10468&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="venustiano-carranza" data-regular="22.99" data-premium="27.97" data-diesel="26.99">
+  <div>
+    <div class="station-brand">FIGUER GAS S.A. DE C.V.</div>
+    <div class="station-addr">Venustiano Carranza, Ciudad de México (CDMX) · Permiso CRE: PL/1099/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.99</strong></span>
+      <span>Premium: <strong class="mono">$27.97</strong></span>
+      <span>Diésel: <strong class="mono">$26.99</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.77 MXN/L · Ahorras $34.65 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.4362,-99.11988" data-apple-href="https://maps.apple.com/?daddr=19.4362,-99.11988&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="miguel-hidalgo" data-regular="22.99" data-premium="28.59" data-diesel="0.00">
+  <div>
+    <div class="station-brand">SERVICIOS AVENIDA S.A. DE C.V.</div>
+    <div class="station-addr">Miguel Hidalgo, Ciudad de México (CDMX) · Permiso CRE: PL/1511/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.99</strong></span>
+      <span>Premium: <strong class="mono">$28.59</strong></span>
+      <span>Diésel: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.77 MXN/L · Ahorras $34.65 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.44482,-99.17917" data-apple-href="https://maps.apple.com/?daddr=19.44482,-99.17917&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="" data-regular="22.99" data-premium="28.49" data-diesel="0.00">
+  <div>
+    <div class="station-brand">GASO PLUS DE HIDALGO S.A. DE C.V.</div>
+    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/1832/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.99</strong></span>
+      <span>Premium: <strong class="mono">$28.49</strong></span>
+      <span>Diésel: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.77 MXN/L · Ahorras $34.65 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=20.18506,-99.28356" data-apple-href="https://maps.apple.com/?daddr=20.18506,-99.28356&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="benito-juarez-cdmx" data-regular="22.99" data-premium="27.70" data-diesel="26.99">
+  <div>
+    <div class="station-brand">SERVICIO ERMITA S.A. DE C.V.</div>
+    <div class="station-addr">Benito Juárez, Ciudad de México (CDMX) · Permiso CRE: PL/1768/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.99</strong></span>
+      <span>Premium: <strong class="mono">$27.70</strong></span>
+      <span>Diésel: <strong class="mono">$26.99</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.77 MXN/L · Ahorras $34.65 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.36076,-99.14361" data-apple-href="https://maps.apple.com/?daddr=19.36076,-99.14361&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="iztapalapa" data-regular="22.99" data-premium="27.79" data-diesel="0.00">
+  <div>
+    <div class="station-brand">SERVICIO LEYES DE REFORMA S.A. DE C.V.</div>
+    <div class="station-addr">Iztapalapa, Ciudad de México (CDMX) · Permiso CRE: PL/2207/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.99</strong></span>
+      <span>Premium: <strong class="mono">$27.79</strong></span>
+      <span>Diésel: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.77 MXN/L · Ahorras $34.65 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.38326,-99.06647" data-apple-href="https://maps.apple.com/?daddr=19.38326,-99.06647&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="gustavo-a-madero" data-regular="22.99" data-premium="27.79" data-diesel="0.00">
+  <div>
+    <div class="station-brand">SÚPER SERVICIO NIZA S.A. DE C.V.</div>
+    <div class="station-addr">Gustavo A. Madero, Ciudad de México (CDMX) · Permiso CRE: PL/2879/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.99</strong></span>
+      <span>Premium: <strong class="mono">$27.79</strong></span>
+      <span>Diésel: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.77 MXN/L · Ahorras $34.65 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.49432,-99.04584" data-apple-href="https://maps.apple.com/?daddr=19.49432,-99.04584&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="" data-regular="22.99" data-premium="27.99" data-diesel="26.99">
+  <div>
+    <div class="station-brand">SERVICIO DE AUSTRIA SA DE CV</div>
+    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/2690/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.99</strong></span>
+      <span>Premium: <strong class="mono">$27.99</strong></span>
+      <span>Diésel: <strong class="mono">$26.99</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.77 MXN/L · Ahorras $34.65 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=20.05549,-98.78066" data-apple-href="https://maps.apple.com/?daddr=20.05549,-98.78066&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="" data-regular="22.99" data-premium="27.15" data-diesel="26.95">
+  <div>
+    <div class="station-brand">SERVICIO COSSY S.A. DE C.V.</div>
+    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/2870/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.99</strong></span>
+      <span>Premium: <strong class="mono">$27.15</strong></span>
+      <span>Diésel: <strong class="mono">$26.95</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.77 MXN/L · Ahorras $34.65 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.88989,-99.2277" data-apple-href="https://maps.apple.com/?daddr=18.88989,-99.2277&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="" data-regular="22.99" data-premium="0.00" data-diesel="26.97">
+  <div>
+    <div class="station-brand">SERVICIO LOS CUES S.A. DE C.V.</div>
+    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/2796/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.99</strong></span>
+      <span>Premium: <strong class="mono">—</strong></span>
+      <span>Diésel: <strong class="mono">$26.97</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.77 MXN/L · Ahorras $34.65 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=20.23074,-99.20576" data-apple-href="https://maps.apple.com/?daddr=20.23074,-99.20576&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="" data-regular="22.99" data-premium="28.59" data-diesel="26.99">
+  <div>
+    <div class="station-brand">LAS MEJORES ESTACIONES S.A DE C.V</div>
+    <div class="station-addr">Ciudad de México (CDMX) · Permiso CRE: PL/2628/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.99</strong></span>
+      <span>Premium: <strong class="mono">$28.59</strong></span>
+      <span>Diésel: <strong class="mono">$26.99</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.99 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.77 MXN/L · Ahorras $34.65 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.7713,-98.89494" data-apple-href="https://maps.apple.com/?daddr=18.7713,-98.89494&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article></div>
+  <section style="margin-top:28px;"><h2>Municipios y alcaldías en Ciudad de México (CDMX)</h2><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;"><a class="fuel-btn" href="../../municipio/azcapotzalco.html">Azcapotzalco (21)</a>
+<a class="fuel-btn" href="../../municipio/benito-juarez-cdmx.html">Benito Juárez (48)</a>
+<a class="fuel-btn" href="../../municipio/coyoacan.html">Coyoacán (27)</a>
+<a class="fuel-btn" href="../../municipio/cuajimalpa.html">Cuajimalpa de Morelos (28)</a>
+<a class="fuel-btn" href="../../municipio/cuauhtemoc-cdmx.html">Cuauhtémoc (48)</a>
+<a class="fuel-btn" href="../../municipio/gustavo-a-madero.html">Gustavo A. Madero (64)</a>
+<a class="fuel-btn" href="../../municipio/iztacalco.html">Iztacalco (22)</a>
+<a class="fuel-btn" href="../../municipio/iztapalapa.html">Iztapalapa (33)</a>
+<a class="fuel-btn" href="../../municipio/magdalena-contreras.html">La Magdalena Contreras (12)</a>
+<a class="fuel-btn" href="../../municipio/miguel-hidalgo.html">Miguel Hidalgo (28)</a>
+<a class="fuel-btn" href="../../municipio/tlalpan.html">Tlalpan (11)</a>
+<a class="fuel-btn" href="../../municipio/tlahuac.html">Tláhuac (19)</a>
+<a class="fuel-btn" href="../../municipio/venustiano-carranza.html">Venustiano Carranza (26)</a>
+<a class="fuel-btn" href="../../municipio/xochimilco.html">Xochimilco (10)</a>
+<a class="fuel-btn" href="../../municipio/alvaro-obregon.html">Álvaro Obregón (41)</a></div></section>
   <p style="margin-top:24px;"><a href="../../index.html">← Volver al buscador nacional de México</a></p>
 </main>
-<footer><div class="wrap">GasolinasHoy México · Fuente oficial: Comisión Reguladora de Energía (CRE, 06/12/2026 10:45).<div class="gh-footer-links"><a href="../../sobre-nosotros.html">Sobre nosotros</a><a href="../../contacto.html">Contacto</a><a href="../../aviso-legal.html">Aviso Legal</a><a href="../../privacidad.html">Privacidad</a><a href="../../cookies.html">Cookies</a></div></div></footer>
+<footer><div class="wrap">GasolinasHoy México · Fuente oficial: Comisión Reguladora de Energía (CRE, 06/12/2026 11:04).<div class="gh-footer-links"><a href="../../sobre-nosotros.html">Sobre nosotros</a><a href="../../contacto.html">Contacto</a><a href="../../aviso-legal.html">Aviso Legal</a><a href="../../privacidad.html">Privacidad</a><a href="../../cookies.html">Cookies</a></div></div></footer>
 <div id="ghCookieBanner" class="gh-cookie-banner" hidden><span>Usamos almacenamiento local técnico y cookies publicitarias de terceros (Google AdSense) si las aceptas. <a href="../../cookies.html">Política de Cookies</a></span><div style="display:flex;gap:8px;"><button type="button" class="fuel-btn active" onclick="setGhCookie('accepted')">Aceptar</button><button type="button" class="fuel-btn" onclick="setGhCookie('rejected')">Rechazar</button></div></div>
-<script src="../../assets/app.js?v=20261206v1"></script>
+<script src="../../assets/app.js?v=20261206v2"></script>
 </body></html>

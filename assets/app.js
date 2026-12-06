@@ -53,6 +53,8 @@
     return (isFinite(v) && v >= 5 && v <= 200) ? v : 45;
   }
 
+  var currentMunicipio = '';
+
   function updateCards() {
     var litros = getLitros();
     var ref = medios[currentFuel] || 0;
@@ -62,10 +64,12 @@
     }
     document.querySelectorAll('.station-card').forEach(function (card) {
       var p = parseFloat(card.getAttribute('data-' + currentFuel) || '0');
+      var cardMun = card.getAttribute('data-municipio') || '';
+      var munMatch = !currentMunicipio || cardMun === currentMunicipio;
       var priceBox = card.querySelector('.price-val');
       var diffBadge = card.querySelector('.diff-badge');
       if (!priceBox || !diffBadge) return;
-      if (p > 0) {
+      if (p > 0 && munMatch) {
         card.style.display = '';
         priceBox.textContent = '$' + p.toFixed(2) + ' MXN/L';
         if (ref > 0) {
@@ -85,6 +89,14 @@
       } else {
         card.style.display = 'none';
       }
+    });
+  }
+
+  var munSelect = document.getElementById('filter-municipio');
+  if (munSelect) {
+    munSelect.addEventListener('change', function () {
+      currentMunicipio = munSelect.value || '';
+      updateCards();
     });
   }
 

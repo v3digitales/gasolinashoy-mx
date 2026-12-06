@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Generador estático de GasolinasHoy México (https://mx.gasolinashoy.com).
 Fuente oficial gratuita: Comisión Reguladora de Energía (CRE) — XML público de permisos y precios.
+Granularidad: Nacional -> Estado -> Municipio / Alcaldía (>= 3 estaciones).
 """
 import html
 import json
@@ -13,36 +14,130 @@ from datetime import datetime
 BASE_URL = "https://mx.gasolinashoy.com"
 ADSENSE_CLIENT = "ca-pub-5933333162299846"
 CONTACT_EMAIL = "v3digitales.oficial@gmail.com"
-ASSET_VER = "20261206v1"
+ASSET_VER = "20261206v2"
 
 CRE_PLACES_URL = "https://publicacionexterna.azurewebsites.net/publicaciones/places"
 CRE_PRICES_URL = "https://publicacionexterna.azurewebsites.net/publicaciones/prices"
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-# Principales estados y zonas metropolitanas de México (sin generar miles de páginas vacías)
 ZONAS_PRINCIPALES = [
     ("cdmx", "Ciudad de México (CDMX)", 19.4326, -99.1332),
-    ("estado-de-mexico", "Estado de México (Toluca / Valle de México)", 19.2826, -99.6557),
-    ("jalisco", "Guadalajara / Jalisco", 20.6597, -103.3496),
-    ("nuevo-leon", "Monterrey / Nuevo León", 25.6866, -100.3161),
+    ("estado-de-mexico", "Estado de México", 19.2826, -99.6557),
+    ("jalisco", "Jalisco", 20.6597, -103.3496),
+    ("nuevo-leon", "Nuevo León", 25.6866, -100.3161),
     ("puebla", "Puebla", 19.0414, -98.2063),
-    ("baja-california", "Tijuana / Baja California", 32.5149, -117.0382),
-    ("guanajuato", "León / Guanajuato", 21.1250, -101.6860),
-    ("chihuahua", "Ciudad Juárez / Chihuahua", 31.6904, -106.4245),
+    ("baja-california", "Baja California", 32.5149, -117.0382),
+    ("guanajuato", "Guanajuato", 21.1250, -101.6860),
+    ("chihuahua", "Chihuahua", 31.6904, -106.4245),
     ("queretaro", "Querétaro", 20.5888, -100.3899),
-    ("yucatan", "Mérida / Yucatán", 20.9674, -89.5926),
-    ("quintana-roo", "Cancún / Quintana Roo", 21.1619, -86.8515),
+    ("yucatan", "Yucatán", 20.9674, -89.5926),
+    ("quintana-roo", "Quintana Roo", 21.1619, -86.8515),
     ("san-luis-potosi", "San Luis Potosí", 22.1565, -100.9855),
     ("aguascalientes", "Aguascalientes", 21.8853, -102.2916),
-    ("coahuila", "Saltillo / Coahuila", 25.4232, -101.0053),
-    ("sonora", "Hermosillo / Sonora", 29.0729, -110.9559),
-    ("sinaloa", "Culiacán / Sinaloa", 24.8091, -107.3940),
+    ("coahuila", "Coahuila", 25.4232, -101.0053),
+    ("sonora", "Sonora", 29.0729, -110.9559),
+    ("sinaloa", "Sinaloa", 24.8091, -107.3940),
     ("veracruz", "Veracruz", 19.1738, -96.1342),
-    ("michoacan", "Morelia / Michoacán", 19.7060, -101.1950),
-    ("tamaulipas", "Reynosa / Tamaulipas", 26.0508, -98.2979),
-    ("oaxaca", "Oaxaca de Juárez / Oaxaca", 17.0732, -96.7266),
+    ("michoacan", "Michoacán", 19.7060, -101.1950),
+    ("tamaulipas", "Tamaulipas", 26.0508, -98.2979),
+    ("oaxaca", "Oaxaca", 17.0732, -96.7266),
 ]
+
+# Catálogo oficial de municipios y alcaldías principales: (slug, nombre, estado_slug, lat, lon, radio_km)
+MUNICIPIOS_PRINCIPALES = [
+    # CDMX (16 alcaldías)
+    ("iztapalapa", "Iztapalapa", "cdmx", 19.3574, -99.0671, 8.5),
+    ("gustavo-a-madero", "Gustavo A. Madero", "cdmx", 19.4869, -99.1133, 8.0),
+    ("alvaro-obregon", "Álvaro Obregón", "cdmx", 19.3596, -99.2015, 7.5),
+    ("benito-juarez-cdmx", "Benito Juárez", "cdmx", 19.3718, -99.1578, 5.5),
+    ("coyoacan", "Coyoacán", "cdmx", 19.3275, -99.1560, 6.5),
+    ("cuauhtemoc-cdmx", "Cuauhtémoc", "cdmx", 19.4357, -99.1460, 5.5),
+    ("miguel-hidalgo", "Miguel Hidalgo", "cdmx", 19.4310, -99.2050, 6.5),
+    ("tlalpan", "Tlalpan", "cdmx", 19.2570, -99.1710, 10.0),
+    ("venustiano-carranza", "Venustiano Carranza", "cdmx", 19.4230, -99.1040, 5.5),
+    ("azcapotzalco", "Azcapotzalco", "cdmx", 19.4869, -99.1856, 5.5),
+    ("iztacalco", "Iztacalco", "cdmx", 19.3955, -99.0977, 5.0),
+    ("tlahuac", "Tláhuac", "cdmx", 19.2869, -99.0052, 8.0),
+    ("xochimilco", "Xochimilco", "cdmx", 19.2572, -99.1040, 8.5),
+    ("cuajimalpa", "Cuajimalpa de Morelos", "cdmx", 19.3578, -99.2997, 8.0),
+    ("magdalena-contreras", "La Magdalena Contreras", "cdmx", 19.3050, -99.2410, 7.0),
+    ("milpa-alta", "Milpa Alta", "cdmx", 19.1922, -99.0230, 10.0),
+    # Estado de México
+    ("ecatepec-de-morelos", "Ecatepec de Morelos", "estado-de-mexico", 19.6018, -99.0507, 11.0),
+    ("nezahualcoyotl", "Nezahualcóyotl", "estado-de-mexico", 19.4006, -99.0148, 7.5),
+    ("naucalpan-de-juarez", "Naucalpan de Juárez", "estado-de-mexico", 19.4785, -99.2396, 9.0),
+    ("tlalnepantla-de-baz", "Tlalnepantla de Baz", "estado-de-mexico", 19.5389, -99.1948, 8.5),
+    ("toluca", "Toluca", "estado-de-mexico", 19.2826, -99.6557, 16.0),
+    ("metepec", "Metepec", "estado-de-mexico", 19.2517, -99.6050, 9.0),
+    ("atizapan-de-zaragoza", "Atizapán de Zaragoza", "estado-de-mexico", 19.5562, -99.2673, 9.0),
+    ("cuautitlan-izcalli", "Cuautitlán Izcalli", "estado-de-mexico", 19.6468, -99.2140, 10.0),
+    ("chimalhuacan", "Chimalhuacán", "estado-de-mexico", 19.4192, -98.9486, 8.0),
+    ("texcoco", "Texcoco", "estado-de-mexico", 19.5119, -98.8829, 14.0),
+    ("tecamac", "Tecámac", "estado-de-mexico", 19.7128, -98.9690, 12.0),
+    ("chalco", "Chalco", "estado-de-mexico", 19.2611, -98.8975, 12.0),
+    # Jalisco
+    ("guadalajara", "Guadalajara", "jalisco", 20.6736, -103.3440, 9.5),
+    ("zapopan", "Zapopan", "jalisco", 20.7214, -103.3918, 13.0),
+    ("tlaquepaque", "San Pedro Tlaquepaque", "jalisco", 20.6409, -103.3119, 9.0),
+    ("tonala", "Tonalá", "jalisco", 20.6244, -103.2342, 9.5),
+    ("tlajomulco-de-zuniga", "Tlajomulco de Zúñiga", "jalisco", 20.4737, -103.4437, 15.0),
+    ("puerto-vallarta", "Puerto Vallarta", "jalisco", 20.6534, -105.2253, 18.0),
+    # Nuevo León
+    ("monterrey", "Monterrey", "nuevo-leon", 25.6866, -100.3161, 11.0),
+    ("guadalupe-nl", "Guadalupe", "nuevo-leon", 25.6768, -100.2565, 9.0),
+    ("apodaca", "Apodaca", "nuevo-leon", 25.7817, -100.1886, 12.0),
+    ("san-nicolas-de-los-garza", "San Nicolás de los Garza", "nuevo-leon", 25.7417, -100.2833, 8.0),
+    ("san-pedro-garza-garcia", "San Pedro Garza García", "nuevo-leon", 25.6572, -100.4027, 8.0),
+    ("santa-catarina", "Santa Catarina", "nuevo-leon", 25.6733, -100.4581, 11.0),
+    ("escobedo", "General Escobedo", "nuevo-leon", 25.8089, -100.3267, 10.0),
+    # Puebla
+    ("puebla", "Puebla", "puebla", 19.0414, -98.2063, 15.0),
+    ("san-andres-cholula", "San Andrés Cholula", "puebla", 19.0510, -98.2990, 8.5),
+    ("tehuacan", "Tehuacán", "puebla", 18.4631, -97.3928, 18.0),
+    # Baja California
+    ("tijuana", "Tijuana", "baja-california", 32.5149, -117.0382, 18.0),
+    ("mexicali", "Mexicali", "baja-california", 32.6245, -115.4523, 25.0),
+    ("ensenada", "Ensenada", "baja-california", 31.8667, -116.5964, 22.0),
+    # Guanajuato
+    ("leon", "León", "guanajuato", 21.1250, -101.6860, 18.0),
+    ("irapuato", "Irapuato", "guanajuato", 20.6767, -101.3563, 16.0),
+    ("celaya", "Celaya", "guanajuato", 20.5289, -100.8157, 16.0),
+    ("salamanca", "Salamanca", "guanajuato", 20.5739, -101.1957, 14.0),
+    # Chihuahua
+    ("ciudad-juarez", "Ciudad Juárez", "chihuahua", 31.6904, -106.4245, 22.0),
+    ("chihuahua", "Chihuahua", "chihuahua", 28.6330, -106.0691, 22.0),
+    # Querétaro
+    ("queretaro", "Querétaro", "queretaro", 20.5888, -100.3899, 16.0),
+    ("san-juan-del-rio", "San Juan del Río", "queretaro", 20.3889, -99.9961, 16.0),
+    ("el-marques", "El Marqués", "queretaro", 20.6300, -100.2800, 14.0),
+    # Yucatán & Quintana Roo
+    ("merida", "Mérida", "yucatan", 20.9674, -89.5926, 20.0),
+    ("cancun", "Cancún (Benito Juárez)", "quintana-roo", 21.1619, -86.8515, 20.0),
+    ("playa-del-carmen", "Playa del Carmen (Solidaridad)", "quintana-roo", 20.6296, -87.0739, 18.0),
+    ("chetumal", "Chetumal (Othón P. Blanco)", "quintana-roo", 18.5001, -88.2961, 20.0),
+    # Otros estados principales
+    ("san-luis-potosi", "San Luis Potosí", "san-luis-potosi", 22.1565, -100.9855, 20.0),
+    ("aguascalientes", "Aguascalientes", "aguascalientes", 21.8853, -102.2916, 20.0),
+    ("saltillo", "Saltillo", "coahuila", 25.4232, -101.0053, 20.0),
+    ("torreon", "Torreón", "coahuila", 25.5428, -103.4068, 20.0),
+    ("hermosillo", "Hermosillo", "sonora", 29.0729, -110.9559, 22.0),
+    ("ciudad-obregon", "Ciudad Obregón (Cajeme)", "sonora", 27.4828, -109.9304, 20.0),
+    ("culiacan", "Culiacán", "sinaloa", 24.8091, -107.3940, 22.0),
+    ("mazatlan", "Mazatlán", "sinaloa", 23.2494, -106.4111, 20.0),
+    ("los-mochis", "Los Mochis (Ahome)", "sinaloa", 25.7905, -108.9859, 20.0),
+    ("veracruz", "Veracruz", "veracruz", 19.1738, -96.1342, 16.0),
+    ("xalapa", "Xalapa", "veracruz", 19.5438, -96.9102, 16.0),
+    ("coatzacoalcos", "Coatzacoalcos", "veracruz", 18.1345, -94.4589, 18.0),
+    ("morelia", "Morelia", "michoacan", 19.7060, -101.1950, 20.0),
+    ("uruapan", "Uruapan", "michoacan", 19.4111, -102.0564, 18.0),
+    ("reynosa", "Reynosa", "tamaulipas", 26.0508, -98.2979, 20.0),
+    ("matamoros", "Matamoros", "tamaulipas", 25.8690, -97.5027, 20.0),
+    ("tampico", "Tampico", "tamaulipas", 22.2331, -97.8611, 16.0),
+    ("oaxaca-de-juarez", "Oaxaca de Juárez", "oaxaca", 17.0732, -96.7266, 20.0),
+]
+
+ESTADO_NOMBRE_MAP = {slug: nombre for slug, nombre, _, _ in ZONAS_PRINCIPALES}
 
 
 def _haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
@@ -54,15 +149,27 @@ def _haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     return 2 * r * math.asin(math.sqrt(a))
 
 
-def _asignar_zona(lat: float, lon: float) -> tuple[str, str]:
-    mejor = ZONAS_PRINCIPALES[0]
+def _asignar_ubicacion(lat: float, lon: float) -> tuple[str, str, str, str]:
+    mejor_mun = None
     mejor_d = 1e9
+    for mslug, mnombre, eslug, mlat, mlon, radio in MUNICIPIOS_PRINCIPALES:
+        d = _haversine_km(lat, lon, mlat, mlon)
+        if d <= radio and d < mejor_d:
+            mejor_d = d
+            mejor_mun = (mslug, mnombre, eslug)
+
+    if mejor_mun:
+        mslug, mnombre, eslug = mejor_mun
+        return eslug, ESTADO_NOMBRE_MAP[eslug], mslug, mnombre
+
+    mejor_est = ZONAS_PRINCIPALES[0]
+    mejor_ed = 1e9
     for slug, nombre, zlat, zlon in ZONAS_PRINCIPALES:
         d = _haversine_km(lat, lon, zlat, zlon)
-        if d < mejor_d:
-            mejor_d = d
-            mejor = (slug, nombre, zlat, zlon)
-    return mejor[0], mejor[1]
+        if d < mejor_ed:
+            mejor_ed = d
+            mejor_est = (slug, nombre, zlat, zlon)
+    return mejor_est[0], mejor_est[1], "", "Otros municipios"
 
 
 def _descargar_xml(url: str) -> ET.Element:
@@ -110,7 +217,7 @@ def cargar_estaciones_cre() -> list[dict]:
             continue
         if not (14.0 <= lat <= 33.5 and -119.0 <= lon <= -86.0):
             continue
-        zslug, znombre = _asignar_zona(lat, lon)
+        zslug, znombre, mslug, mnombre = _asignar_ubicacion(lat, lon)
         pr = precios_map[pid]
         estaciones.append({
             "id": pid,
@@ -120,6 +227,8 @@ def cargar_estaciones_cre() -> list[dict]:
             "lon": round(lon, 6),
             "zona_slug": zslug,
             "zona_nombre": znombre,
+            "mun_slug": mslug,
+            "mun_nombre": mnombre,
             "regular": pr.get("regular", 0.0),
             "premium": pr.get("premium", 0.0),
             "diesel": pr.get("diesel", 0.0),
@@ -162,6 +271,7 @@ def _nav_html(prefix: str = "") -> str:
       <a class="active" href="{prefix}index.html#buscador"><span class="gr-nav-dot"></span> Buscador</a>
       <a href="{prefix}index.html#ranking">Ranking nacional</a>
       <a href="{prefix}index.html#estados">Estados</a>
+      <a href="{prefix}index.html#municipios">Municipios</a>
     </nav>
     <a class="gr-nav-btn" href="{prefix}index.html#buscador">Comparar ahora <span class="gr-arrow">→</span></a>
   </header>
@@ -185,10 +295,11 @@ def _render_card(st: dict, media_reg: float) -> str:
     dies_s = f"${st['diesel']:.2f}" if st["diesel"] > 0 else "—"
     gmaps = f"https://www.google.com/maps/dir/?api=1&destination={st['lat']},{st['lon']}"
     amaps = f"https://maps.apple.com/?daddr={st['lat']},{st['lon']}&dirflg=d"
-    return f"""<article class="station-card" data-regular="{st['regular']:.2f}" data-premium="{st['premium']:.2f}" data-diesel="{st['diesel']:.2f}">
+    ubic_txt = f"{st['mun_nombre']}, {st['zona_nombre']}" if st["mun_slug"] else st["zona_nombre"]
+    return f"""<article class="station-card" data-municipio="{html.escape(st['mun_slug'])}" data-regular="{st['regular']:.2f}" data-premium="{st['premium']:.2f}" data-diesel="{st['diesel']:.2f}">
   <div>
     <div class="station-brand">{html.escape(st['nombre'])}</div>
-    <div class="station-addr">{html.escape(st['zona_nombre'])} · Permiso CRE: {html.escape(st['cre_id'] or 'N/D')}</div>
+    <div class="station-addr">{html.escape(ubic_txt)} · Permiso CRE: {html.escape(st['cre_id'] or 'N/D')}</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">{reg_s}</strong></span>
       <span>Premium: <strong class="mono">{prem_s}</strong></span>
@@ -219,24 +330,48 @@ def generar_sitio() -> None:
     print(f"[MX] Estaciones válidas: {len(estaciones)} | Media Regular: ${medias['regular']:.2f} MXN/L")
 
     por_zona: dict[str, list[dict]] = {slug: [] for slug, _, _, _ in ZONAS_PRINCIPALES}
+    por_mun: dict[str, dict] = {}
     for st in estaciones:
         por_zona[st["zona_slug"]].append(st)
+        if st["mun_slug"]:
+            if st["mun_slug"] not in por_mun:
+                por_mun[st["mun_slug"]] = {
+                    "slug": st["mun_slug"],
+                    "nombre": st["mun_nombre"],
+                    "estado_slug": st["zona_slug"],
+                    "estado_nombre": st["zona_nombre"],
+                    "estaciones": [],
+                }
+            por_mun[st["mun_slug"]]["estaciones"].append(st)
+
+    municipios_validos = sorted(
+        [v for v in por_mun.values() if len(v["estaciones"]) >= 3],
+        key=lambda x: len(x["estaciones"]),
+        reverse=True,
+    )
+    muns_por_estado: dict[str, list[dict]] = {}
+    for m in municipios_validos:
+        muns_por_estado.setdefault(m["estado_slug"], []).append(m)
 
     index_js_data = [
-        {"n": nombre, "u": f"estado/{slug}/index.html", "c": len(por_zona[slug])}
+        {"n": f"{nombre} (Estado)", "u": f"estado/{slug}/index.html", "c": len(por_zona[slug])}
         for slug, nombre, _, _ in ZONAS_PRINCIPALES
         if por_zona[slug]
+    ] + [
+        {"n": f"{m['nombre']}, {m['estado_nombre']}", "u": f"municipio/{m['slug']}.html", "c": len(m["estaciones"])}
+        for m in municipios_validos
     ]
 
-    top_nac = sorted(
-        [s for s in estaciones if s["regular"] > 0],
-        key=lambda x: x["regular"],
-    )[:15]
+    top_nac = sorted([s for s in estaciones if s["regular"] > 0], key=lambda x: x["regular"])[:15]
     cards_html = "\n".join(_render_card(s, medias["regular"]) for s in top_nac)
     zonas_links = "\n".join(
         f'<a class="fuel-btn" href="estado/{slug}/index.html">{html.escape(nombre)} ({len(por_zona[slug])})</a>'
         for slug, nombre, _, _ in ZONAS_PRINCIPALES
         if por_zona[slug]
+    )
+    mun_links = "\n".join(
+        f'<a class="fuel-btn" href="municipio/{m["slug"]}.html">{html.escape(m["nombre"])} · {html.escape(m["estado_nombre"])} ({len(m["estaciones"])})</a>'
+        for m in municipios_validos[:45]
     )
 
     schema_ld = json.dumps({
@@ -251,7 +386,7 @@ def generar_sitio() -> None:
 
     index_html = f"""{_head_html(
         "Gasolineras más baratas en México hoy · Precios CRE en tiempo real",
-        "Compara precios oficiales de gasolina Regular (Magna), Premium y Diésel en México con datos abiertos de la CRE.",
+        "Compara precios oficiales de gasolina Regular (Magna), Premium y Diésel en México por estado, municipio y alcaldía con datos abiertos de la CRE.",
         f"{BASE_URL}/",
         extra_head=f'<script type="application/ld+json">{schema_ld}</script>',
     )}
@@ -290,13 +425,13 @@ def generar_sitio() -> None:
       <div class="gr-live-pill">
         <span class="gr-pulse-dot"></span>
         <span class="gr-live-tag">EN VIVO</span>
-        <span><strong>{len(estaciones)}</strong> estaciones CRE activas</span>
+        <span><strong>{len(estaciones)}</strong> estaciones CRE · <strong>{len(municipios_validos)}</strong> municipios</span>
       </div>
       <h1 class="gr-h1">Ahorra en cada carga, <span class="gr-h1-accent">en tu ruta.</span></h1>
-      <p class="gr-sub">Precios públicos oficiales de la Comisión Reguladora de Energía (CRE México) actualizados ({html.escape(fecha_str)}). Compara Regular, Premium y Diésel en MXN/L.</p>
+      <p class="gr-sub">Precios públicos oficiales de la Comisión Reguladora de Energía (CRE México) actualizados ({html.escape(fecha_str)}). Compara por estado, alcaldía o municipio.</p>
       <div class="gr-actions">
         <a class="gr-btn-primary" href="#buscador">Buscar gasolinera barata <span>→</span></a>
-        <a class="gr-btn-secondary" href="#estados">Ver estados principales</a>
+        <a class="gr-btn-secondary" href="#municipios">Ver municipios y alcaldías</a>
       </div>
     </div>
     <div class="gr-iphone" aria-label="Vista previa móvil del comparador">
@@ -322,8 +457,8 @@ def generar_sitio() -> None:
 
 <main class="wrap">
   <section class="hero" id="buscador">
-    <h2>Buscador por estado y calculadora de tanque</h2>
-    <p class="lead">Media nacional Gasolina Regular: <strong class="mono">${medias['regular']:.2f} MXN/L</strong> · Elige combustible y tamaño de tanque.</p>
+    <h2>Buscador por estado, municipio o alcaldía</h2>
+    <p class="lead">Media nacional Gasolina Regular: <strong class="mono">${medias['regular']:.2f} MXN/L</strong> · Busca Iztapalapa, Zapopan, Monterrey, Ecatepec, Tijuana…</p>
     <div id="media-ref" data-regular="{medias['regular']:.2f}" data-premium="{medias['premium']:.2f}" data-diesel="{medias['diesel']:.2f}"></div>
     <div class="fuel-tabs" role="tablist" aria-label="Seleccionar combustible">
       <button type="button" class="fuel-btn active" data-fuel="regular">Gasolina Regular (Magna)</button>
@@ -332,8 +467,8 @@ def generar_sitio() -> None:
     </div>
     <div class="controls-panel" style="grid-template-columns: 2fr 1fr;">
       <div class="ctrl">
-        <label for="search-muni">Buscar estado o ciudad principal</label>
-        <input id="search-muni" type="search" placeholder="Ej: CDMX, Guadalajara, Monterrey, Puebla, Tijuana...">
+        <label for="search-muni">Buscar estado, municipio o alcaldía</label>
+        <input id="search-muni" type="search" placeholder="Ej: Iztapalapa, Benito Juárez, Zapopan, Monterrey, León, Tijuana...">
       </div>
       <div class="ctrl">
         <label for="calc-litros">Tamaño de tanque (litros)</label>
@@ -344,7 +479,7 @@ def generar_sitio() -> None:
     <div class="kpi-strip">
       <div class="kpi"><div class="lbl">Media nacional Regular</div><div class="val mono" id="kpi-media-val">${medias['regular']:.2f} MXN/L</div></div>
       <div class="kpi"><div class="lbl">Media Premium</div><div class="val mono">${medias['premium']:.2f} MXN/L</div></div>
-      <div class="kpi"><div class="lbl">Media Diésel</div><div class="val mono">${medias['diesel']:.2f} MXN/L</div></div>
+      <div class="kpi"><div class="lbl">Municipios y alcaldías</div><div class="val mono">{len(municipios_validos)}</div></div>
       <div class="kpi"><div class="lbl">Estaciones CRE</div><div class="val mono">{len(estaciones)}</div></div>
     </div>
   </section>
@@ -355,8 +490,13 @@ def generar_sitio() -> None:
   </section>
 
   <section id="estados" style="margin-top:34px;">
-    <h2>Estados y zonas metropolitanas principales</h2>
+    <h2>Estados principales</h2>
     <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">{zonas_links}</div>
+  </section>
+
+  <section id="municipios" style="margin-top:34px;">
+    <h2>Municipios y alcaldías principales</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">{mun_links}</div>
   </section>
 </main>
 <script>window.GH_INDEX = {json.dumps(index_js_data, ensure_ascii=False)};</script>
@@ -375,6 +515,7 @@ def generar_sitio() -> None:
         f"{BASE_URL}/cookies.html",
     ]
 
+    # Páginas por Estado con selector rápido por Municipio/Alcaldía
     for slug, nombre, _, _ in ZONAS_PRINCIPALES:
         ests = por_zona[slug]
         if not ests:
@@ -382,13 +523,22 @@ def generar_sitio() -> None:
         zdir = os.path.join(ROOT_DIR, "estado", slug)
         os.makedirs(zdir, exist_ok=True)
         m_z = _calcular_medias(ests)
-        top_z = sorted([s for s in ests if s["regular"] > 0], key=lambda x: x["regular"])[:25]
+        top_z = sorted([s for s in ests if s["regular"] > 0], key=lambda x: x["regular"])[:40]
         z_cards = "\n".join(_render_card(s, m_z["regular"] or medias["regular"]) for s in top_z)
+        muns_est = sorted(muns_por_estado.get(slug, []), key=lambda x: x["nombre"])
+        mun_options = "\n".join(
+            f'<option value="{html.escape(m["slug"])}">{html.escape(m["nombre"])} ({len(m["estaciones"])})</option>'
+            for m in muns_est
+        )
+        mun_pages_links = "\n".join(
+            f'<a class="fuel-btn" href="../../municipio/{m["slug"]}.html">{html.escape(m["nombre"])} ({len(m["estaciones"])})</a>'
+            for m in muns_est
+        )
         z_url = f"{BASE_URL}/estado/{slug}/"
         sitemap_urls.append(z_url)
         z_html = f"""{_head_html(
             f"Gasolineras baratas en {nombre} hoy · Precios CRE",
-            f"Consulta las estaciones de servicio más económicas en {nombre}. Regular ${m_z['regular']:.2f} MXN/L.",
+            f"Consulta las estaciones de servicio más económicas en {nombre} y filtra por municipio o alcaldía. Regular ${m_z['regular']:.2f} MXN/L.",
             z_url,
             prefix="../../",
         )}
@@ -403,13 +553,65 @@ def generar_sitio() -> None:
     <button type="button" class="fuel-btn" data-fuel="premium">Gasolina Premium</button>
     <button type="button" class="fuel-btn" data-fuel="diesel">Diésel</button>
   </div>
+  <div class="controls-panel" style="grid-template-columns: 1fr 1fr; margin-bottom: 16px;">
+    <div class="ctrl">
+      <label for="filter-municipio">Filtrar por Municipio / Alcaldía</label>
+      <select id="filter-municipio">
+        <option value="">Todos ({len(muns_est)} municipios/alcaldías)</option>
+        {mun_options}
+      </select>
+    </div>
+    <div class="ctrl">
+      <label for="calc-litros">Tamaño de tanque (litros)</label>
+      <input id="calc-litros" type="number" min="10" max="150" value="45">
+    </div>
+  </div>
   <div class="stations-list">{z_cards}</div>
+  {f'<section style="margin-top:28px;"><h2>Municipios y alcaldías en {html.escape(nombre)}</h2><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">{mun_pages_links}</div></section>' if mun_pages_links else ''}
   <p style="margin-top:24px;"><a href="../../index.html">← Volver al buscador nacional de México</a></p>
 </main>
 {_footer_html(fecha_str, prefix="../../")}
 </body></html>"""
         with open(os.path.join(zdir, "index.html"), "w", encoding="utf-8") as f:
             f.write(z_html)
+
+    # Páginas estáticas por Municipio / Alcaldía (>= 3 estaciones)
+    mun_dir = os.path.join(ROOT_DIR, "municipio")
+    os.makedirs(mun_dir, exist_ok=True)
+    for m in municipios_validos:
+        ests = m["estaciones"]
+        m_mun = _calcular_medias(ests)
+        top_m = sorted([s for s in ests if s["regular"] > 0], key=lambda x: x["regular"])[:30]
+        if not top_m:
+            top_m = ests[:30]
+        m_cards = "\n".join(_render_card(s, m_mun["regular"] or medias["regular"]) for s in top_m)
+        m_url = f"{BASE_URL}/municipio/{m['slug']}.html"
+        sitemap_urls.append(m_url)
+        m_html = f"""{_head_html(
+            f"Gasolineras baratas en {m['nombre']} ({m['estado_nombre']}) · Precios CRE",
+            f"Precios vigentes de gasolina Regular, Premium y Diésel en {m['nombre']}, {m['estado_nombre']}. Regular ${m_mun['regular']:.2f} MXN/L.",
+            m_url,
+            prefix="../",
+        )}
+<body>
+{_nav_html(prefix="../")}
+<main class="wrap" style="padding-top:24px;">
+  <p><a href="../estado/{m['estado_slug']}/index.html">← {html.escape(m['estado_nombre'])}</a></p>
+  <h1>Gasolineras en {html.escape(m['nombre'])} ({html.escape(m['estado_nombre'])})</h1>
+  <p class="lead">Estaciones en el municipio/alcaldía: <strong>{len(ests)}</strong> · Media Regular: <strong class="mono">${m_mun['regular']:.2f} MXN/L</strong> · Premium: <strong class="mono">${m_mun['premium']:.2f} MXN/L</strong> · Diésel: <strong class="mono">${m_mun['diesel']:.2f} MXN/L</strong></p>
+  <div id="media-ref" data-regular="{m_mun['regular']:.2f}" data-premium="{m_mun['premium']:.2f}" data-diesel="{m_mun['diesel']:.2f}"></div>
+  <div class="fuel-tabs">
+    <button type="button" class="fuel-btn active" data-fuel="regular">Gasolina Regular</button>
+    <button type="button" class="fuel-btn" data-fuel="premium">Gasolina Premium</button>
+    <button type="button" class="fuel-btn" data-fuel="diesel">Diésel</button>
+  </div>
+  <div class="stations-list">{m_cards}</div>
+  <p style="margin-top:24px;"><a href="../index.html">← Volver al buscador nacional de México</a></p>
+</main>
+{_footer_html(fecha_str, prefix="../")}
+</body></html>"""
+        with open(os.path.join(mun_dir, f"{m['slug']}.html"), "w", encoding="utf-8") as f:
+            f.write(m_html)
 
     legal_pages = {
         "aviso-legal.html": (
@@ -466,7 +668,10 @@ def generar_sitio() -> None:
     with open(os.path.join(ROOT_DIR, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(sitemap_xml)
 
-    print(f"[MX] Generado correctamente: {len(sitemap_urls)} URLs en sitemap.xml")
+    print(
+        f"[MX] Generado: {len(ZONAS_PRINCIPALES)} estados, {len(municipios_validos)} municipios/alcaldías, "
+        f"{len(sitemap_urls)} URLs en sitemap.xml"
+    )
 
 
 if __name__ == "__main__":

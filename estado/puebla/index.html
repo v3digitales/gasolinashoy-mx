@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gasolineras baratas en Puebla hoy · Precios CRE</title>
-  <meta name="description" content="Consulta las estaciones de servicio más económicas en Puebla. Regular $23.73 MXN/L.">
+  <meta name="description" content="Consulta las estaciones de servicio más económicas en Puebla y filtra por municipio o alcaldía. Regular $23.73 MXN/L.">
   <link rel="canonical" href="https://mx.gasolinashoy.com/estado/puebla/">
   <meta property="og:locale" content="es_MX">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Gasolineras baratas en Puebla hoy · Precios CRE">
-  <meta property="og:description" content="Consulta las estaciones de servicio más económicas en Puebla. Regular $23.73 MXN/L.">
+  <meta property="og:description" content="Consulta las estaciones de servicio más económicas en Puebla y filtra por municipio o alcaldía. Regular $23.73 MXN/L.">
   <meta property="og:url" content="https://mx.gasolinashoy.com/estado/puebla/">
   <meta property="og:site_name" content="GasolinasHoy México">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/style.css?v=20261206v1">
+  <link rel="stylesheet" href="../../assets/style.css?v=20261206v2">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5933333162299846" crossorigin="anonymous"></script>
   
 </head>
@@ -30,6 +30,7 @@
       <a class="active" href="../../index.html#buscador"><span class="gr-nav-dot"></span> Buscador</a>
       <a href="../../index.html#ranking">Ranking nacional</a>
       <a href="../../index.html#estados">Estados</a>
+      <a href="../../index.html#municipios">Municipios</a>
     </nav>
     <a class="gr-nav-btn" href="../../index.html#buscador">Comparar ahora <span class="gr-arrow">→</span></a>
   </header>
@@ -43,10 +44,25 @@
     <button type="button" class="fuel-btn" data-fuel="premium">Gasolina Premium</button>
     <button type="button" class="fuel-btn" data-fuel="diesel">Diésel</button>
   </div>
-  <div class="stations-list"><article class="station-card" data-regular="15.94" data-premium="0.00" data-diesel="16.88">
+  <div class="controls-panel" style="grid-template-columns: 1fr 1fr; margin-bottom: 16px;">
+    <div class="ctrl">
+      <label for="filter-municipio">Filtrar por Municipio / Alcaldía</label>
+      <select id="filter-municipio">
+        <option value="">Todos (3 municipios/alcaldías)</option>
+        <option value="puebla">Puebla (221)</option>
+<option value="san-andres-cholula">San Andrés Cholula (53)</option>
+<option value="tehuacan">Tehuacán (33)</option>
+      </select>
+    </div>
+    <div class="ctrl">
+      <label for="calc-litros">Tamaño de tanque (litros)</label>
+      <input id="calc-litros" type="number" min="10" max="150" value="45">
+    </div>
+  </div>
+  <div class="stations-list"><article class="station-card" data-municipio="puebla" data-regular="15.94" data-premium="0.00" data-diesel="16.88">
   <div>
     <div class="station-brand">GASOLINERAS RAHEL S.A. DE C.V.</div>
-    <div class="station-addr">Puebla · Permiso CRE: PL/13278/EXP/ES/2016</div>
+    <div class="station-addr">Puebla, Puebla · Permiso CRE: PL/13278/EXP/ES/2016</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$15.94</strong></span>
       <span>Premium: <strong class="mono">—</strong></span>
@@ -59,7 +75,7 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.11891,-98.16934" data-apple-href="https://maps.apple.com/?daddr=19.11891,-98.16934&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="21.49" data-premium="23.49" data-diesel="23.19">
+<article class="station-card" data-municipio="" data-regular="21.49" data-premium="23.49" data-diesel="23.19">
   <div>
     <div class="station-brand">MARÍA DEL CARMEN CASAS HUERTA</div>
     <div class="station-addr">Puebla · Permiso CRE: PL/3629/EXP/ES/2015</div>
@@ -75,7 +91,7 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.23182,-98.32503" data-apple-href="https://maps.apple.com/?daddr=19.23182,-98.32503&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="21.99" data-premium="25.99" data-diesel="0.00">
+<article class="station-card" data-municipio="" data-regular="21.99" data-premium="25.99" data-diesel="0.00">
   <div>
     <div class="station-brand">SERVICIO GASOLINERO INTEGRAL MAYA S.A. DE C.V.</div>
     <div class="station-addr">Puebla · Permiso CRE: PL/3157/EXP/ES/2015</div>
@@ -91,10 +107,10 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.72624,-98.79124" data-apple-href="https://maps.apple.com/?daddr=18.72624,-98.79124&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="22.59" data-premium="27.49" data-diesel="0.00">
+<article class="station-card" data-municipio="puebla" data-regular="22.59" data-premium="27.49" data-diesel="0.00">
   <div>
     <div class="station-brand">GASOLINERA ALPINA S.A. DE C.V.</div>
-    <div class="station-addr">Puebla · Permiso CRE: PL/9404/EXP/ES/2015</div>
+    <div class="station-addr">Puebla, Puebla · Permiso CRE: PL/9404/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$22.59</strong></span>
       <span>Premium: <strong class="mono">$27.49</strong></span>
@@ -107,7 +123,7 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.03828,-98.24632" data-apple-href="https://maps.apple.com/?daddr=19.03828,-98.24632&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="22.59" data-premium="27.99" data-diesel="0.00">
+<article class="station-card" data-municipio="" data-regular="22.59" data-premium="27.99" data-diesel="0.00">
   <div>
     <div class="station-brand">HIDROSINA PLUS S. A. P. I. DE C. V.</div>
     <div class="station-addr">Puebla · Permiso CRE: PL/18822/EXP/ES/2016</div>
@@ -123,10 +139,10 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.89714,-98.43146" data-apple-href="https://maps.apple.com/?daddr=18.89714,-98.43146&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="22.79" data-premium="27.99" data-diesel="0.00">
+<article class="station-card" data-municipio="puebla" data-regular="22.79" data-premium="27.99" data-diesel="0.00">
   <div>
     <div class="station-brand">HIDROSINA PLUS S. A. P. I. DE C. V.</div>
-    <div class="station-addr">Puebla · Permiso CRE: PL/8177/EXP/ES/2015</div>
+    <div class="station-addr">Puebla, Puebla · Permiso CRE: PL/8177/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$22.79</strong></span>
       <span>Premium: <strong class="mono">$27.99</strong></span>
@@ -139,10 +155,10 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.07138,-98.19372" data-apple-href="https://maps.apple.com/?daddr=19.07138,-98.19372&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="22.79" data-premium="26.99" data-diesel="0.00">
+<article class="station-card" data-municipio="puebla" data-regular="22.79" data-premium="26.99" data-diesel="0.00">
   <div>
     <div class="station-brand">GASOLINERA MASTER S.A. DE C.V.</div>
-    <div class="station-addr">Puebla · Permiso CRE: PL/9039/EXP/ES/2015</div>
+    <div class="station-addr">Puebla, Puebla · Permiso CRE: PL/9039/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$22.79</strong></span>
       <span>Premium: <strong class="mono">$26.99</strong></span>
@@ -155,7 +171,7 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.05304,-98.1561" data-apple-href="https://maps.apple.com/?daddr=19.05304,-98.1561&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="22.79" data-premium="23.59" data-diesel="24.00">
+<article class="station-card" data-municipio="" data-regular="22.79" data-premium="23.59" data-diesel="24.00">
   <div>
     <div class="station-brand">FRANCISCO HERNÁNDEZ FLORES</div>
     <div class="station-addr">Puebla · Permiso CRE: PL/10739/EXP/ES/2015</div>
@@ -171,7 +187,7 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.92925,-98.40857" data-apple-href="https://maps.apple.com/?daddr=18.92925,-98.40857&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="22.79" data-premium="27.09" data-diesel="26.49">
+<article class="station-card" data-municipio="" data-regular="22.79" data-premium="27.09" data-diesel="26.49">
   <div>
     <div class="station-brand">GRUPO GILGA S.A. DE C.V.</div>
     <div class="station-addr">Puebla · Permiso CRE: PL/18965/EXP/ES/2016</div>
@@ -187,10 +203,10 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.48396,-98.11427" data-apple-href="https://maps.apple.com/?daddr=19.48396,-98.11427&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="22.79" data-premium="26.94" data-diesel="0.00">
+<article class="station-card" data-municipio="puebla" data-regular="22.79" data-premium="26.94" data-diesel="0.00">
   <div>
     <div class="station-brand">GASOLINERA JW DE PUEBLA S.A. DE C.V.</div>
-    <div class="station-addr">Puebla · Permiso CRE: PL/25654/EXP/ES/2024</div>
+    <div class="station-addr">Puebla, Puebla · Permiso CRE: PL/25654/EXP/ES/2024</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$22.79</strong></span>
       <span>Premium: <strong class="mono">$26.94</strong></span>
@@ -203,7 +219,7 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.05381,-98.15734" data-apple-href="https://maps.apple.com/?daddr=19.05381,-98.15734&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="22.79" data-premium="0.00" data-diesel="26.65">
+<article class="station-card" data-municipio="" data-regular="22.79" data-premium="0.00" data-diesel="26.65">
   <div>
     <div class="station-brand">CARLOS FLORES NAVA</div>
     <div class="station-addr">Puebla · Permiso CRE: CNE/PL/355/EXP/ES/2025</div>
@@ -219,10 +235,10 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.55075,-97.91731" data-apple-href="https://maps.apple.com/?daddr=19.55075,-97.91731&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="22.83" data-premium="26.59" data-diesel="26.75">
+<article class="station-card" data-municipio="san-andres-cholula" data-regular="22.83" data-premium="26.59" data-diesel="26.75">
   <div>
     <div class="station-brand">OKTAN SMART ENERGY S.A. DE C.V.</div>
-    <div class="station-addr">Puebla · Permiso CRE: PL/23750/EXP/ES/2021</div>
+    <div class="station-addr">San Andrés Cholula, Puebla · Permiso CRE: PL/23750/EXP/ES/2021</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$22.83</strong></span>
       <span>Premium: <strong class="mono">$26.59</strong></span>
@@ -235,10 +251,10 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.99027,-98.26148" data-apple-href="https://maps.apple.com/?daddr=18.99027,-98.26148&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="22.84" data-premium="26.90" data-diesel="0.00">
+<article class="station-card" data-municipio="puebla" data-regular="22.84" data-premium="26.90" data-diesel="0.00">
   <div>
     <div class="station-brand">GASOLINERA LOS PRIMOS POBLANA S.A. DE C.V.</div>
-    <div class="station-addr">Puebla · Permiso CRE: PL/9036/EXP/ES/2015</div>
+    <div class="station-addr">Puebla, Puebla · Permiso CRE: PL/9036/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$22.84</strong></span>
       <span>Premium: <strong class="mono">$26.90</strong></span>
@@ -251,7 +267,7 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.08311,-98.16482" data-apple-href="https://maps.apple.com/?daddr=19.08311,-98.16482&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="22.85" data-premium="0.00" data-diesel="26.79">
+<article class="station-card" data-municipio="" data-regular="22.85" data-premium="0.00" data-diesel="26.79">
   <div>
     <div class="station-brand">GASOLINERAS RAHEL S.A. DE C.V.</div>
     <div class="station-addr">Puebla · Permiso CRE: PL/5734/EXP/ES/2015</div>
@@ -267,7 +283,7 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.26931,-98.4315" data-apple-href="https://maps.apple.com/?daddr=19.26931,-98.4315&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="22.85" data-premium="27.50" data-diesel="26.55">
+<article class="station-card" data-municipio="" data-regular="22.85" data-premium="27.50" data-diesel="26.55">
   <div>
     <div class="station-brand">SERVICIO VALLE DE IZTACIHUATL POPOCATEPETL S.A. DE C.V.</div>
     <div class="station-addr">Puebla · Permiso CRE: PL/5077/EXP/ES/2015</div>
@@ -283,7 +299,7 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.20924,-98.42089" data-apple-href="https://maps.apple.com/?daddr=19.20924,-98.42089&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="22.85" data-premium="27.29" data-diesel="0.00">
+<article class="station-card" data-municipio="" data-regular="22.85" data-premium="27.29" data-diesel="0.00">
   <div>
     <div class="station-brand">GRUPO GASOLINERO LAS 5 R DE LA SIERRA NORTE DE PUEBLA S.A. DE C.V.</div>
     <div class="station-addr">Puebla · Permiso CRE: PL/7175/EXP/ES/2015</div>
@@ -299,7 +315,7 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.79182,-98.03172" data-apple-href="https://maps.apple.com/?daddr=19.79182,-98.03172&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="22.85" data-premium="27.79" data-diesel="26.79">
+<article class="station-card" data-municipio="" data-regular="22.85" data-premium="27.79" data-diesel="26.79">
   <div>
     <div class="station-brand">SERVICIO LAS ARBOLEDAS S.A. DE C.V.</div>
     <div class="station-addr">Puebla · Permiso CRE: PL/8083/EXP/ES/2015</div>
@@ -315,7 +331,7 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.26796,-98.43158" data-apple-href="https://maps.apple.com/?daddr=19.26796,-98.43158&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="22.85" data-premium="27.29" data-diesel="0.00">
+<article class="station-card" data-municipio="" data-regular="22.85" data-premium="27.29" data-diesel="0.00">
   <div>
     <div class="station-brand">SERVICIO VILLA ALTA S.A. DE C.V.</div>
     <div class="station-addr">Puebla · Permiso CRE: PL/24073/EXP/ES/2022</div>
@@ -331,7 +347,7 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.44468,-98.09884" data-apple-href="https://maps.apple.com/?daddr=19.44468,-98.09884&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="22.85" data-premium="27.29" data-diesel="26.79">
+<article class="station-card" data-municipio="" data-regular="22.85" data-premium="27.29" data-diesel="26.79">
   <div>
     <div class="station-brand">LAS HACIENDAS DUAL DE TLAXCALA, S.A. DE C.V.</div>
     <div class="station-addr">Puebla · Permiso CRE: PL/25367/EXP/ES/2023</div>
@@ -347,7 +363,7 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.46081,-98.11599" data-apple-href="https://maps.apple.com/?daddr=19.46081,-98.11599&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="22.85" data-premium="27.50" data-diesel="26.55">
+<article class="station-card" data-municipio="" data-regular="22.85" data-premium="27.50" data-diesel="26.55">
   <div>
     <div class="station-brand">SERVICIO VALLE DE IZTACIHUATL POPOCATEPETL SA DE CV</div>
     <div class="station-addr">Puebla · Permiso CRE: CNE/PL/324/EXP/ES/2025</div>
@@ -363,7 +379,7 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.26592,-98.44261" data-apple-href="https://maps.apple.com/?daddr=19.26592,-98.44261&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="22.88" data-premium="27.69" data-diesel="26.96">
+<article class="station-card" data-municipio="" data-regular="22.88" data-premium="27.69" data-diesel="26.96">
   <div>
     <div class="station-brand">AUTO SERVICIO MAGUEYES S.A. DE C.V.</div>
     <div class="station-addr">Puebla · Permiso CRE: PL/3855/EXP/ES/2015</div>
@@ -379,7 +395,7 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.02785,-97.97966" data-apple-href="https://maps.apple.com/?daddr=19.02785,-97.97966&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="22.88" data-premium="27.34" data-diesel="26.56">
+<article class="station-card" data-municipio="" data-regular="22.88" data-premium="27.34" data-diesel="26.56">
   <div>
     <div class="station-brand">AUTO SERVICIO NENETZINTLA S.A. DE C.V.</div>
     <div class="station-addr">Puebla · Permiso CRE: PL/3891/EXP/ES/2015</div>
@@ -395,10 +411,10 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.03292,-97.99568" data-apple-href="https://maps.apple.com/?daddr=19.03292,-97.99568&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="22.89" data-premium="26.99" data-diesel="26.55">
+<article class="station-card" data-municipio="puebla" data-regular="22.89" data-premium="26.99" data-diesel="26.55">
   <div>
     <div class="station-brand">GASOLINERA GRANJAS SAN ISIDRO S.A. DE C.V.</div>
-    <div class="station-addr">Puebla · Permiso CRE: PL/5795/EXP/ES/2015</div>
+    <div class="station-addr">Puebla, Puebla · Permiso CRE: PL/5795/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$22.89</strong></span>
       <span>Premium: <strong class="mono">$26.99</strong></span>
@@ -411,10 +427,10 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.9905,-98.21378" data-apple-href="https://maps.apple.com/?daddr=18.9905,-98.21378&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="22.89" data-premium="26.85" data-diesel="0.00">
+<article class="station-card" data-municipio="puebla" data-regular="22.89" data-premium="26.85" data-diesel="0.00">
   <div>
     <div class="station-brand">REMARAUDA S.A. DE C.V.</div>
-    <div class="station-addr">Puebla · Permiso CRE: PL/6480/EXP/ES/2015</div>
+    <div class="station-addr">Puebla, Puebla · Permiso CRE: PL/6480/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$22.89</strong></span>
       <span>Premium: <strong class="mono">$26.85</strong></span>
@@ -427,10 +443,10 @@
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=18.99258,-98.25036" data-apple-href="https://maps.apple.com/?daddr=18.99258,-98.25036&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
 </article>
-<article class="station-card" data-regular="22.89" data-premium="27.19" data-diesel="26.79">
+<article class="station-card" data-municipio="puebla" data-regular="22.89" data-premium="27.19" data-diesel="26.79">
   <div>
     <div class="station-brand">GASOLINERA ARIES S.A. DE C.V.</div>
-    <div class="station-addr">Puebla · Permiso CRE: PL/9040/EXP/ES/2015</div>
+    <div class="station-addr">Puebla, Puebla · Permiso CRE: PL/9040/EXP/ES/2015</div>
     <div class="station-meta">
       <span>Regular: <strong class="mono">$22.89</strong></span>
       <span>Premium: <strong class="mono">$27.19</strong></span>
@@ -442,10 +458,253 @@
     <div><span class="badge badge-cheap diff-badge">-0.84 MXN/L · Ahorras $37.80 MXN</span></div>
     <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.00363,-98.20733" data-apple-href="https://maps.apple.com/?daddr=19.00363,-98.20733&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
+</article>
+<article class="station-card" data-municipio="puebla" data-regular="22.89" data-premium="26.70" data-diesel="0.00">
+  <div>
+    <div class="station-brand">GRIÑON SA DE CV</div>
+    <div class="station-addr">Puebla, Puebla · Permiso CRE: PL/22822/EXP/ES/2019</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.89</strong></span>
+      <span>Premium: <strong class="mono">$26.70</strong></span>
+      <span>Diésel: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.89 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.84 MXN/L · Ahorras $37.80 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.03408,-98.17962" data-apple-href="https://maps.apple.com/?daddr=19.03408,-98.17962&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="" data-regular="22.89" data-premium="27.60" data-diesel="26.55">
+  <div>
+    <div class="station-brand">SERVICIO VALLE DE IZTACIHUATL POPOCATEPETL SA DE CV</div>
+    <div class="station-addr">Puebla · Permiso CRE: PL/25253/EXP/ES/2023</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.89</strong></span>
+      <span>Premium: <strong class="mono">$27.60</strong></span>
+      <span>Diésel: <strong class="mono">$26.55</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.89 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.84 MXN/L · Ahorras $37.80 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.24631,-98.24223" data-apple-href="https://maps.apple.com/?daddr=19.24631,-98.24223&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="" data-regular="22.90" data-premium="0.00" data-diesel="26.58">
+  <div>
+    <div class="station-brand">GRUPO EMPRESARIAL COGAS S.A. DE C.V.</div>
+    <div class="station-addr">Puebla · Permiso CRE: PL/2772/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.90</strong></span>
+      <span>Premium: <strong class="mono">—</strong></span>
+      <span>Diésel: <strong class="mono">$26.58</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.90 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.83 MXN/L · Ahorras $37.35 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.41277,-98.12383" data-apple-href="https://maps.apple.com/?daddr=19.41277,-98.12383&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="" data-regular="22.90" data-premium="27.08" data-diesel="26.58">
+  <div>
+    <div class="station-brand">MARA GAS S.A. DE C.V.</div>
+    <div class="station-addr">Puebla · Permiso CRE: PL/4505/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.90</strong></span>
+      <span>Premium: <strong class="mono">$27.08</strong></span>
+      <span>Diésel: <strong class="mono">$26.58</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.90 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.83 MXN/L · Ahorras $37.35 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.40976,-98.10711" data-apple-href="https://maps.apple.com/?daddr=19.40976,-98.10711&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="puebla" data-regular="22.90" data-premium="24.28" data-diesel="0.00">
+  <div>
+    <div class="station-brand">CORPORATIVO BTO S.A. DE C.V.</div>
+    <div class="station-addr">Puebla, Puebla · Permiso CRE: PL/3248/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.90</strong></span>
+      <span>Premium: <strong class="mono">$24.28</strong></span>
+      <span>Diésel: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.90 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.83 MXN/L · Ahorras $37.35 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.05367,-98.21464" data-apple-href="https://maps.apple.com/?daddr=19.05367,-98.21464&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="" data-regular="22.90" data-premium="27.55" data-diesel="26.58">
+  <div>
+    <div class="station-brand">SERVICIO AUTOVIA S.A. DE C.V.</div>
+    <div class="station-addr">Puebla · Permiso CRE: PL/4834/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.90</strong></span>
+      <span>Premium: <strong class="mono">$27.55</strong></span>
+      <span>Diésel: <strong class="mono">$26.58</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.90 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.83 MXN/L · Ahorras $37.35 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.39783,-98.06496" data-apple-href="https://maps.apple.com/?daddr=19.39783,-98.06496&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="" data-regular="22.90" data-premium="27.05" data-diesel="26.58">
+  <div>
+    <div class="station-brand">SERVICIO LA PARADA S.A. DE C.V.</div>
+    <div class="station-addr">Puebla · Permiso CRE: PL/4839/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.90</strong></span>
+      <span>Premium: <strong class="mono">$27.05</strong></span>
+      <span>Diésel: <strong class="mono">$26.58</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.90 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.83 MXN/L · Ahorras $37.35 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.38906,-98.05154" data-apple-href="https://maps.apple.com/?daddr=19.38906,-98.05154&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="puebla" data-regular="22.90" data-premium="23.40" data-diesel="24.62">
+  <div>
+    <div class="station-brand">AUTOSERVICIO LORETO S.A. DE C.V.</div>
+    <div class="station-addr">Puebla, Puebla · Permiso CRE: PL/6475/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.90</strong></span>
+      <span>Premium: <strong class="mono">$23.40</strong></span>
+      <span>Diésel: <strong class="mono">$24.62</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.90 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.83 MXN/L · Ahorras $37.35 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.06817,-98.17641" data-apple-href="https://maps.apple.com/?daddr=19.06817,-98.17641&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="" data-regular="22.90" data-premium="26.99" data-diesel="26.90">
+  <div>
+    <div class="station-brand">GASOLINERIA KILOMETRO CINCUENTA S.A. DE C.V.</div>
+    <div class="station-addr">Puebla · Permiso CRE: PL/6792/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.90</strong></span>
+      <span>Premium: <strong class="mono">$26.99</strong></span>
+      <span>Diésel: <strong class="mono">$26.90</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.90 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.83 MXN/L · Ahorras $37.35 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=20.56751,-97.43477" data-apple-href="https://maps.apple.com/?daddr=20.56751,-97.43477&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="" data-regular="22.90" data-premium="27.29" data-diesel="27.79">
+  <div>
+    <div class="station-brand">PISA COMBUSTIBLES S.A. DE C.V.</div>
+    <div class="station-addr">Puebla · Permiso CRE: PL/8555/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.90</strong></span>
+      <span>Premium: <strong class="mono">$27.29</strong></span>
+      <span>Diésel: <strong class="mono">$27.79</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.90 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.83 MXN/L · Ahorras $37.35 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.46432,-98.11314" data-apple-href="https://maps.apple.com/?daddr=19.46432,-98.11314&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="" data-regular="22.90" data-premium="27.06" data-diesel="26.58">
+  <div>
+    <div class="station-brand">LAS HACIENDAS DUAL DE TLAXCALA, S.A. DE C.V.</div>
+    <div class="station-addr">Puebla · Permiso CRE: PL/25565/EXP/ES/2024</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.90</strong></span>
+      <span>Premium: <strong class="mono">$27.06</strong></span>
+      <span>Diésel: <strong class="mono">$26.58</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.90 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.83 MXN/L · Ahorras $37.35 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.40987,-98.10918" data-apple-href="https://maps.apple.com/?daddr=19.40987,-98.10918&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="" data-regular="22.90" data-premium="27.53" data-diesel="26.58">
+  <div>
+    <div class="station-brand">CONSTRUCTORA E INMOBILIARIA JACRODESBA, S.A. DE C.V.</div>
+    <div class="station-addr">Puebla · Permiso CRE: PL/25903/EXP/ES/2024</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.90</strong></span>
+      <span>Premium: <strong class="mono">$27.53</strong></span>
+      <span>Diésel: <strong class="mono">$26.58</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.90 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.83 MXN/L · Ahorras $37.35 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.2271,-98.42266" data-apple-href="https://maps.apple.com/?daddr=19.2271,-98.42266&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="" data-regular="22.90" data-premium="27.29" data-diesel="26.79">
+  <div>
+    <div class="station-brand">COMBUSTIBLES JIGO, S.A. DE C.V.</div>
+    <div class="station-addr">Puebla · Permiso CRE: CNE/PL/349/EXP/ES/2025</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.90</strong></span>
+      <span>Premium: <strong class="mono">$27.29</strong></span>
+      <span>Diésel: <strong class="mono">$26.79</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.90 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.83 MXN/L · Ahorras $37.35 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.54159,-98.0022" data-apple-href="https://maps.apple.com/?daddr=19.54159,-98.0022&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="puebla" data-regular="22.95" data-premium="0.00" data-diesel="0.00">
+  <div>
+    <div class="station-brand">GASOLINERA EL MAYORAZGO S.A. DE C.V.</div>
+    <div class="station-addr">Puebla, Puebla · Permiso CRE: PL/5793/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.95</strong></span>
+      <span>Premium: <strong class="mono">—</strong></span>
+      <span>Diésel: <strong class="mono">—</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.95 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.78 MXN/L · Ahorras $35.10 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.02209,-98.22618" data-apple-href="https://maps.apple.com/?daddr=19.02209,-98.22618&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
+</article>
+<article class="station-card" data-municipio="san-andres-cholula" data-regular="22.95" data-premium="26.89" data-diesel="27.00">
+  <div>
+    <div class="station-brand">GASOLINERA 12 DE DICIEMBRE S.A. DE C.V.</div>
+    <div class="station-addr">San Andrés Cholula, Puebla · Permiso CRE: PL/7548/EXP/ES/2015</div>
+    <div class="station-meta">
+      <span>Regular: <strong class="mono">$22.95</strong></span>
+      <span>Premium: <strong class="mono">$26.89</strong></span>
+      <span>Diésel: <strong class="mono">$27.00</strong></span>
+    </div>
+  </div>
+  <div class="price-box">
+    <div class="price-val mono">$22.95 MXN/L</div>
+    <div><span class="badge badge-cheap diff-badge">-0.78 MXN/L · Ahorras $35.10 MXN</span></div>
+    <a class="btn-maps" href="https://www.google.com/maps/dir/?api=1&destination=19.06842,-98.27673" data-apple-href="https://maps.apple.com/?daddr=19.06842,-98.27673&dirflg=d" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
+  </div>
 </article></div>
+  <section style="margin-top:28px;"><h2>Municipios y alcaldías en Puebla</h2><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;"><a class="fuel-btn" href="../../municipio/puebla.html">Puebla (221)</a>
+<a class="fuel-btn" href="../../municipio/san-andres-cholula.html">San Andrés Cholula (53)</a>
+<a class="fuel-btn" href="../../municipio/tehuacan.html">Tehuacán (33)</a></div></section>
   <p style="margin-top:24px;"><a href="../../index.html">← Volver al buscador nacional de México</a></p>
 </main>
-<footer><div class="wrap">GasolinasHoy México · Fuente oficial: Comisión Reguladora de Energía (CRE, 06/12/2026 10:45).<div class="gh-footer-links"><a href="../../sobre-nosotros.html">Sobre nosotros</a><a href="../../contacto.html">Contacto</a><a href="../../aviso-legal.html">Aviso Legal</a><a href="../../privacidad.html">Privacidad</a><a href="../../cookies.html">Cookies</a></div></div></footer>
+<footer><div class="wrap">GasolinasHoy México · Fuente oficial: Comisión Reguladora de Energía (CRE, 06/12/2026 11:04).<div class="gh-footer-links"><a href="../../sobre-nosotros.html">Sobre nosotros</a><a href="../../contacto.html">Contacto</a><a href="../../aviso-legal.html">Aviso Legal</a><a href="../../privacidad.html">Privacidad</a><a href="../../cookies.html">Cookies</a></div></div></footer>
 <div id="ghCookieBanner" class="gh-cookie-banner" hidden><span>Usamos almacenamiento local técnico y cookies publicitarias de terceros (Google AdSense) si las aceptas. <a href="../../cookies.html">Política de Cookies</a></span><div style="display:flex;gap:8px;"><button type="button" class="fuel-btn active" onclick="setGhCookie('accepted')">Aceptar</button><button type="button" class="fuel-btn" onclick="setGhCookie('rejected')">Rechazar</button></div></div>
-<script src="../../assets/app.js?v=20261206v1"></script>
+<script src="../../assets/app.js?v=20261206v2"></script>
 </body></html>
