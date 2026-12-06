@@ -7,6 +7,7 @@ import html
 import json
 import math
 import os
+import re
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime
@@ -14,7 +15,7 @@ from datetime import datetime
 BASE_URL = "https://mx.gasolinashoy.com"
 ADSENSE_CLIENT = "ca-pub-5933333162299846"
 CONTACT_EMAIL = "v3digitales.oficial@gmail.com"
-ASSET_VER = "20261206v2"
+ASSET_VER = "20261206v3"
 
 CRE_PLACES_URL = "https://publicacionexterna.azurewebsites.net/publicaciones/places"
 CRE_PRICES_URL = "https://publicacionexterna.azurewebsites.net/publicaciones/prices"
@@ -172,6 +173,21 @@ def _asignar_ubicacion(lat: float, lon: float) -> tuple[str, str, str, str]:
     return mejor_est[0], mejor_est[1], "", "Otros municipios"
 
 
+def _limpiar_nombre_estacion(raw: str) -> str:
+    s = " ".join((raw or "").split())
+    s = re.sub(
+        r"\b(S\.?\s*A\.?\s*P\.?\s*I\.?\s*DE\s*C\.?\s*V\.?|S\.?\s*DE\s*R\.?\s*L\.?\s*DE\s*C\.?\s*V\.?|"
+        r"S\.?\s*A\.?\s*DE\s*C\.?\s*V\.?|S\.?\s*A\.?\s*B\.?\s*DE\s*C\.?\s*V\.?|"
+        r"S\.?\s*A\.?|S\.?\s*C\.?|DE\s*C\.?\s*V\.?)\b\.?",
+        "",
+        s,
+        flags=re.IGNORECASE,
+    )
+    s = re.sub(r"[\s,\-]+$", "", s).strip()
+    s = " ".join(s.split())
+    return s.title() if s else "Estación de Servicio"
+
+
 def _descargar_xml(url: str) -> ET.Element:
     req = urllib.request.Request(url, headers={"User-Agent": "GasolinasHoyMX/1.0"})
     with urllib.request.urlopen(req, timeout=45) as resp:
@@ -205,7 +221,8 @@ def cargar_estaciones_cre() -> list[dict]:
         pid = (st_el.attrib.get("place_id") or "").strip()
         if pid not in precios_map:
             continue
-        name = (st_el.findtext("name") or "Estación de Servicio").strip()
+        raw_name = (st_el.findtext("name") or "").strip()
+        name = _limpiar_nombre_estacion(raw_name)
         cre_id = (st_el.findtext("cre_id") or "").strip()
         loc = st_el.find("location")
         if loc is None:
@@ -308,6 +325,7 @@ def _render_card(st: dict, media_reg: float) -> str:
   </div>
   <div class="price-box">
     <div class="price-val mono">${p:.2f} MXN/L</div>
+    <div class="price-fuel-lbl" style="font-size:0.75rem;color:#6B6F77;margin-bottom:4px;">Gasolina Regular</div>
     <div><span class="badge {badge_cls} diff-badge">{badge_txt}</span></div>
     <a class="btn-maps" href="{gmaps}" data-apple-href="{amaps}" target="_blank" rel="noopener noreferrer">Cómo llegar (Maps)</a>
   </div>
@@ -358,11 +376,19 @@ def generar_sitio() -> None:
         for slug, nombre, _, _ in ZONAS_PRINCIPALES
         if por_zona[slug]
     ] + [
-        {"n": f"{m['nombre']}, {m['estado_nombre']}", "u": f"municipio/{m['slug']}.html", "c": len(m["estaciones"])}
+        {
+            "n": (
+                f"{m['nombre']} — Alcaldía (CDMX)"
+                if m["estado_slug"] == "cdmx"
+                else f"{m['nombre']} — Municipio ({m['estado_nombre']})"
+            ),
+            "u": f"municipio/{m['slug']}.html",
+            "c": len(m["estaciones"]),
+        }
         for m in municipios_validos
     ]
 
-    top_nac = sorted([s for s in estaciones if s["regular"] > 0], key=lambda x: x["regular"])[:15]
+    top_nac = sorted([s for s in estaciones if s["regular"] > 0], key=lambda x: x["regular"])[:30]
     cards_html = "\n".join(_render_card(s, medias["regular"]) for s in top_nac)
     zonas_links = "\n".join(
         f'<a class="fuel-btn" href="estado/{slug}/index.html">{html.escape(nombre)} ({len(por_zona[slug])})</a>'
@@ -373,6 +399,10 @@ def generar_sitio() -> None:
         f'<a class="fuel-btn" href="municipio/{m["slug"]}.html">{html.escape(m["nombre"])} · {html.escape(m["estado_nombre"])} ({len(m["estaciones"])})</a>'
         for m in municipios_validos[:45]
     )
+
+    m_cdmx = _calcular_medias(por_zona.get("cdmx", []))
+    m_jal = _calcular_medias(por_zona.get("jalisco", []))
+    m_nl = _calcular_medias(por_zona.get("nuevo-leon", []))
 
     schema_ld = json.dumps({
         "@context": "https://schema.org",
@@ -436,12 +466,22 @@ def generar_sitio() -> None:
     </div>
     <div class="gr-iphone" aria-label="Vista previa móvil del comparador">
       <div class="gr-iphone-screen">
-        <div class="gr-status-bar"><span>9:41</span><div class="gr-island"></div><span>5G</span></div>
+        <div class="gr-status-bar"><span>CRE México</span><span>En vivo</span></div>
         <div class="gr-lens-window">
-          <div id="grLensPin" class="gr-lens-pin">Regular · ${medias['regular']:.2f} MXN/L</div>
-          <button type="button" class="gr-lens-chip active" data-brand="Regular" data-price="{medias['regular']:.2f}" style="left:14%;top:22%;">Regular · ${medias['regular']:.2f}</button>
-          <button type="button" class="gr-lens-chip" data-brand="Premium" data-price="{medias['premium']:.2f}" style="right:10%;top:24%;">Premium · ${medias['premium']:.2f}</button>
-          <button type="button" class="gr-lens-chip" data-brand="Diésel" data-price="{medias['diesel']:.2f}" style="left:12%;bottom:18%;">Diésel · ${medias['diesel']:.2f}</button>
+          <svg class="gr-lens-svg" viewBox="0 0 400 260" aria-hidden="true">
+            <rect width="400" height="260" fill="#ECE6DA" />
+            <rect x="20" y="20" width="95" height="65" rx="8" fill="#E1D9C8" />
+            <rect x="140" y="20" width="110" height="65" rx="8" fill="#D7E4C4" />
+            <rect x="275" y="20" width="105" height="65" rx="8" fill="#E1D9C8" />
+            <line x1="0" y1="105" x2="400" y2="105" stroke="#FFFFFF" stroke-width="14" />
+            <line x1="125" y1="0" x2="125" y2="260" stroke="#FFFFFF" stroke-width="14" />
+            <line x1="262" y1="0" x2="262" y2="260" stroke="#FFFFFF" stroke-width="14" />
+            <line x1="125" y1="105" x2="262" y2="105" stroke="#F6B51E" stroke-width="4" stroke-dasharray="6 4" />
+          </svg>
+          <div id="grLensPin" class="gr-lens-pin">CDMX · ${m_cdmx['regular'] or medias['regular']:.2f} MXN/L</div>
+          <button type="button" class="gr-lens-chip active" data-brand="CDMX" data-price="{m_cdmx['regular'] or medias['regular']:.2f}" style="left:12%;top:20%;">CDMX · ${m_cdmx['regular'] or medias['regular']:.2f}</button>
+          <button type="button" class="gr-lens-chip" data-brand="Guadalajara" data-price="{m_jal['regular'] or medias['regular']:.2f}" style="right:10%;top:22%;">Guadalajara · ${m_jal['regular'] or medias['regular']:.2f}</button>
+          <button type="button" class="gr-lens-chip" data-brand="Monterrey" data-price="{m_nl['regular'] or medias['regular']:.2f}" style="left:12%;bottom:18%;">Monterrey · ${m_nl['regular'] or medias['regular']:.2f}</button>
         </div>
         <div class="gr-sheet">
           <div class="gr-fuel-cards">
@@ -482,7 +522,7 @@ def generar_sitio() -> None:
     <div id="near-me-results" style="margin-top:14px;"></div>
     <div id="search-results-box" class="search-results"></div>
     <div class="kpi-strip">
-      <div class="kpi"><div class="lbl">Media nacional Regular</div><div class="val mono" id="kpi-media-val">${medias['regular']:.2f} MXN/L</div></div>
+      <div class="kpi"><div class="lbl">Media <span id="kpi-fuel-name">Gasolina Regular</span></div><div class="val mono" id="kpi-media-val">${medias['regular']:.2f} MXN/L</div></div>
       <div class="kpi"><div class="lbl">Media Premium</div><div class="val mono">${medias['premium']:.2f} MXN/L</div></div>
       <div class="kpi"><div class="lbl">Municipios y alcaldías</div><div class="val mono">{len(municipios_validos)}</div></div>
       <div class="kpi"><div class="lbl">Estaciones CRE</div><div class="val mono">{len(estaciones)}</div></div>
@@ -490,7 +530,7 @@ def generar_sitio() -> None:
   </section>
 
   <section id="ranking" style="margin-top:24px;">
-    <h2>Ranking nacional · Estaciones más baratas (Regular / Magna)</h2>
+    <h2>Ranking nacional · Estaciones más baratas (<span id="ranking-fuel-title">Gasolina Regular</span>)</h2>
     <div class="stations-list">{cards_html}</div>
   </section>
 
