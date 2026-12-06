@@ -403,6 +403,10 @@ def generar_sitio() -> None:
     m_cdmx = _calcular_medias(por_zona.get("cdmx", []))
     m_jal = _calcular_medias(por_zona.get("jalisco", []))
     m_nl = _calcular_medias(por_zona.get("nuevo-leon", []))
+    m_pue = _calcular_medias(por_zona.get("puebla", []))
+
+    def _p_str(m_dict, key):
+        return f"{(m_dict[key] or medias[key]):.2f}"
 
     schema_ld = json.dumps({
         "@context": "https://schema.org",
@@ -478,16 +482,16 @@ def generar_sitio() -> None:
             <line x1="262" y1="0" x2="262" y2="260" stroke="#FFFFFF" stroke-width="14" />
             <line x1="125" y1="105" x2="262" y2="105" stroke="#F6B51E" stroke-width="4" stroke-dasharray="6 4" />
           </svg>
-          <div id="grLensPin" class="gr-lens-pin">CDMX · ${m_cdmx['regular'] or medias['regular']:.2f} MXN/L</div>
-          <button type="button" class="gr-lens-chip active" data-brand="CDMX" data-price="{m_cdmx['regular'] or medias['regular']:.2f}" style="left:12%;top:20%;">CDMX · ${m_cdmx['regular'] or medias['regular']:.2f}</button>
-          <button type="button" class="gr-lens-chip" data-brand="Guadalajara" data-price="{m_jal['regular'] or medias['regular']:.2f}" style="right:10%;top:22%;">Guadalajara · ${m_jal['regular'] or medias['regular']:.2f}</button>
-          <button type="button" class="gr-lens-chip" data-brand="Monterrey" data-price="{m_nl['regular'] or medias['regular']:.2f}" style="left:12%;bottom:18%;">Monterrey · ${m_nl['regular'] or medias['regular']:.2f}</button>
+          <div id="grLensPin" class="gr-lens-pin" data-brand="CDMX" data-regular="{_p_str(m_cdmx, 'regular')}" data-premium="{_p_str(m_cdmx, 'premium')}" data-diesel="{_p_str(m_cdmx, 'diesel')}">CDMX · ${_p_str(m_cdmx, 'regular')} MXN/L</div>
+          <button type="button" class="gr-lens-chip active" data-brand="Guadalajara" data-regular="{_p_str(m_jal, 'regular')}" data-premium="{_p_str(m_jal, 'premium')}" data-diesel="{_p_str(m_jal, 'diesel')}" style="left:12%;top:20%;">Guadalajara · ${_p_str(m_jal, 'regular')}</button>
+          <button type="button" class="gr-lens-chip" data-brand="Monterrey" data-regular="{_p_str(m_nl, 'regular')}" data-premium="{_p_str(m_nl, 'premium')}" data-diesel="{_p_str(m_nl, 'diesel')}" style="right:10%;top:22%;">Monterrey · ${_p_str(m_nl, 'regular')}</button>
+          <button type="button" class="gr-lens-chip" data-brand="Puebla" data-regular="{_p_str(m_pue, 'regular')}" data-premium="{_p_str(m_pue, 'premium')}" data-diesel="{_p_str(m_pue, 'diesel')}" style="left:14%;bottom:18%;">Puebla · ${_p_str(m_pue, 'regular')}</button>
         </div>
         <div class="gr-sheet">
           <div class="gr-fuel-cards">
-            <div class="gr-fuel-card active"><div class="fn">Regular</div><div class="fp mono">${medias['regular']:.2f}</div></div>
-            <div class="gr-fuel-card"><div class="fn">Premium</div><div class="fp mono">${medias['premium']:.2f}</div></div>
-            <div class="gr-fuel-card"><div class="fn">Diésel</div><div class="fp mono">${medias['diesel']:.2f}</div></div>
+            <button type="button" class="gr-fuel-card active" data-fuel="regular" style="cursor:pointer;"><div class="fn">Regular</div><div class="fp mono">${medias['regular']:.2f}</div></button>
+            <button type="button" class="gr-fuel-card" data-fuel="premium" style="cursor:pointer;"><div class="fn">Premium</div><div class="fp mono">${medias['premium']:.2f}</div></button>
+            <button type="button" class="gr-fuel-card" data-fuel="diesel" style="cursor:pointer;"><div class="fn">Diésel</div><div class="fp mono">${medias['diesel']:.2f}</div></button>
           </div>
         </div>
       </div>
