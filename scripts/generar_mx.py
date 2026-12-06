@@ -468,13 +468,18 @@ def generar_sitio() -> None:
     <div class="controls-panel" style="grid-template-columns: 2fr 1fr;">
       <div class="ctrl">
         <label for="search-muni">Buscar estado, municipio o alcaldía</label>
-        <input id="search-muni" type="search" placeholder="Ej: Iztapalapa, Benito Juárez, Zapopan, Monterrey, León, Tijuana...">
+        <div class="search-row">
+          <input id="search-muni" type="search" placeholder="Ej: Iztapalapa, Benito Juárez, Zapopan, Monterrey, León, Tijuana...">
+          <button type="button" id="btn-near-me" class="btn-near-me" title="Detectar gasolineras más cercanas">📍 Cerca de mí</button>
+        </div>
+        <div id="near-me-status" class="near-me-status" aria-live="polite" hidden></div>
       </div>
       <div class="ctrl">
         <label for="calc-litros">Tamaño de tanque (litros)</label>
         <input id="calc-litros" type="number" min="10" max="150" value="45">
       </div>
     </div>
+    <div id="near-me-results" style="margin-top:14px;"></div>
     <div id="search-results-box" class="search-results"></div>
     <div class="kpi-strip">
       <div class="kpi"><div class="lbl">Media nacional Regular</div><div class="val mono" id="kpi-media-val">${medias['regular']:.2f} MXN/L</div></div>
@@ -668,9 +673,25 @@ def generar_sitio() -> None:
     with open(os.path.join(ROOT_DIR, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(sitemap_xml)
 
+    geo_data = [
+        {
+            "n": s["nombre"],
+            "d": f"{s['mun_nombre']}, {s['zona_nombre']}" if s["mun_slug"] else s["zona_nombre"],
+            "cre": s["cre_id"],
+            "lat": s["lat"],
+            "lng": s["lon"],
+            "r": s["regular"],
+            "pr": s["premium"],
+            "di": s["diesel"],
+        }
+        for s in estaciones
+    ]
+    with open(os.path.join(ROOT_DIR, "estaciones_geo.json"), "w", encoding="utf-8") as f:
+        json.dump(geo_data, f, ensure_ascii=False, separators=(",", ":"))
+
     print(
         f"[MX] Generado: {len(ZONAS_PRINCIPALES)} estados, {len(municipios_validos)} municipios/alcaldías, "
-        f"{len(sitemap_urls)} URLs en sitemap.xml"
+        f"{len(sitemap_urls)} URLs en sitemap.xml, {len(geo_data)} en estaciones_geo.json"
     )
 
 
